@@ -243,7 +243,7 @@ function cheer(k){hype=Math.min(1.4,hype+k)}
    ========================================================= */
 const CH={
   pres:{name:'회장 어수련',title:'동아리 최종 보스',skin:'#efc29b',singlet:'#7c3aed',boot:'#2e1065',logo:'회',
-    fin:'사이타마 진심펀치',ft:'punch',taunts:['회장 명령이다','다들 집합!','회의 시작한다','안건 통과!']},
+    fin:'벽력일섬',ft:'flash',taunts:['회장 명령이다','다들 집합!','회의 시작한다','안건 통과!']},
   vice:{name:'부회장 임미주',title:'회장님 오른팔',skin:'#e9b48a',singlet:'#17a34a',boot:'#0b4220',logo:'부',
     fin:'부회장 원샷 회오리 슬램',ft:'spin',taunts:['회장님 대신 왔다','원샷 가자','2인자는 강하다','짠!!']},
   cm:{name:'총무 정모강',title:'회비 미납자 사냥꾼',skin:'#f0c39a',singlet:'#1e3a8a',boot:'#0b1533',logo:'₩',
@@ -259,7 +259,7 @@ const CH={
   gtr:{name:'기타 이시온',title:'솔로 3분은 기본',skin:'#e6b087',singlet:'#0f766e',boot:'#042f2e',logo:'기',
     fin:'기타 솔로 바이시클킥',ft:'top',taunts:['솔로 들어간다','디스토션 ON','줄 끊겨도 OK','튜닝 완벽']},
   keys:{name:'키보드 양아영',title:'88건반 마스터',skin:'#f5cfa8',singlet:'#0ea5e9',boot:'#0c4a6e',logo:'키',
-    fin:'쿠보야스 수련파워 3cm 뒷차기',ft:'backkick',taunts:['도레미파솔라시도!','코드 바꾼다','건반 위의 폭군','신스 ON']},
+    fin:'백스핀 엘보우',ft:'backspin',taunts:['도레미파솔라시도!','코드 바꾼다','건반 위의 폭군','신스 ON']},
   sound:{name:'음향국장 최동규',title:'하울링 조종자',skin:'#d99d6c',singlet:'#f97316',boot:'#431407',logo:'음',
     fin:'볼륨 11 피드백 스피어',ft:'spear',taunts:['삐이이익—','마이크 체크','볼륨 업!','모니터 안 들려?']},
   promo:{name:'홍보국장 박근영',title:'인스타 팔로워 사냥꾼',skin:'#eeb98f',singlet:'#ca8a04',boot:'#422006',logo:'홍',
@@ -687,7 +687,7 @@ function drawRef(){
 /* =========================================================
    이펙트
    ========================================================= */
-let extras=[],darkOn=false,chicken=null;
+let extras=[],darkOn=false,chicken=null,flashDir=1;
 let parts=[],texts=[],banners=[],shake=0,whiteFlash=0,countDisp=null,ghosts=[],ropeBulge=[0,0],slippers=[];
 function burst(x,y,n,col,spd=8,opt={}){for(let i=0;i<n;i++){const a=rnd()*TAU,v=R(spd*.3,spd);
   parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(opt.up||0),g:opt.g??.35,life:opt.life??R(.4,.8),t:0,col:pick([].concat(col)),r:R(opt.r?.[0]??4,opt.r?.[1]??9),type:opt.type||'dot',rot:rnd()*TAU,vr:R(-.3,.3)})}}
@@ -1017,22 +1017,25 @@ async function finisher(a,d){
     const x0=a.x,y0=a.y,f=a.face,tx=d.x;SFX.whoosh();
     await tween(1.0,p=>{a.x=lerp(x0,tx,p);a.y=lerp(y0,downY(a)-40,p)-Math.sin(p*PI)*300;a.rot=(PI/2+TAU)*f*p;a.armF=1.2},EZ.io);
     a.rot=PI/2*f;a.down=true;
-  }else if(c.ft==='punch'){
-    await approach(a,d,150);
-    say(a,'진심으로 간다',1.3);
-    await anim(a,{armF:-.9,armB:1.7,sx:.9},.5);
-    for(let k=0;k<3;k++){for(let i=0;i<10;i++){const an=rnd()*TAU;parts.push({x:a.x+Math.cos(an)*240,y:a.y-90+Math.sin(an)*240,vx:-Math.cos(an)*13,vy:-Math.sin(an)*13,g:0,life:.3,t:0,col:pick([GOLD,'#fff']),r:4,type:'spark',rot:0,vr:0})}
-      shake=4+k*3;cam.punch+=.03;await wait(.22)}
-    SFX.whoosh();
-    await anim(a,{armF:1.65,armB:.4,sx:1.12,x:a.x+a.face*70},.06,EZ.in);
-  }else if(c.ft==='backkick'){
-    await approach(a,d,64);
-    a.face*=-1;say(a,'3cm...',1.4);await wait(.45);
-    popText('↔ 3cm',(a.x+d.x)/2,a.y-40,'#fff',58,1.3,{rot:0,vy:0});await wait(.6);
-    for(let i=0;i<12;i++){const an=rnd()*TAU;parts.push({x:a.x+Math.cos(an)*200,y:a.y+Math.sin(an)*200,vx:-Math.cos(an)*12,vy:-Math.sin(an)*12,g:0,life:.28,t:0,col:'#7dd3fc',r:4,type:'spark',rot:0,vr:0})}
-    await wait(.25);
-    await anim(a,{legB:-1.75,rot:.28*a.face},.05,EZ.in);
-  }else{ // spear
+  }else if(c.ft==='flash'){
+    faceTo(a,d);await runTo(a,d.x-a.face*300,1000);faceTo(a,d);
+    say(a,'벽력일섬...',1.4);
+    await anim(a,{y:standY(a)+26,armF:.15,armB:-.6,legF:1.0,legB:-.8,rot:.38*a.face},.35);
+    for(let k=0;k<4;k++){for(let i=0;i<8;i++){const an=rnd()*TAU;parts.push({x:a.x+Math.cos(an)*R(60,140),y:a.y-40+Math.sin(an)*R(60,140),vx:R(-6,6),vy:R(-6,6),g:0,life:.22,t:0,col:pick([GOLD,'#fff59d','#fff']),r:4,type:'spark',rot:0,vr:0})}
+      shake=3+k*2;cam.punch+=.025;SFX.slap();await wait(.2)}
+    const f=a.face,x0=a.x,tx=clamp(d.x+f*240,XMIN-60,XMAX+60);flashDir=f;
+    parts.push({x:x0,y:a.y-50,x1:tx,vx:0,vy:0,g:0,life:.7,t:0,col:GOLD,r:1,type:'bolt',rot:0,vr:0});
+    SFX.whoosh();SFX.boom();whiteFlash=.55;
+    await anim(a,{x:tx},.05,EZ.lin);
+    a.armF=1.5;a.armB=-.9;
+    await wait(.55);
+  }else if(c.ft==='backspin'){
+    await approach(a,d,92);say(a,'돌아간다!',1);await wait(.3);
+    await anim(a,{armF:.25,armB:.25},.1);SFX.whoosh();
+    const x0=a.x,f=a.face;
+    await tween(.4,p=>{a.sx=Math.cos(p*TAU);a.x=x0+f*28*p;a.armF=p>.45?1.75:.25;a.armB=p>.45?.6:.25},EZ.io);
+    a.sx=1;
+    }else{ // spear
     faceTo(a,d);await runTo(a,a.face>0?XMIN-30:XMAX+30,1100,true);faceTo(a,d);ropeBulge[a.face>0?0:1]=1;
     say(a,pick(a.c.taunts),1);await wait(.4);
     const f=a.face,x0=a.x,tx=d.x-f*60;a.run=true;
@@ -1041,14 +1044,14 @@ async function finisher(a,d){
     d.down=true;
   }
   const dmg=RI(22,28);
-  hit(a,d,dmg,c.ft==='punch'?'진심!!!':c.ft==='backkick'?'3cm!!!':pick(['콰콰쾅!!','KO각!!','쾅!!!']),{shake:40,col:GOLD,size:150});
+  hit(a,d,dmg,c.ft==='flash'?'벽력일섬!!!':c.ft==='backspin'?'백스핀!!!':pick(['콰콰쾅!!','KO각!!','쾅!!!']),{shake:40,col:GOLD,size:150});
   slowT=.7;speedT=.9;cam.punch=.28;hitStop=.22;
   whiteFlash=.6;SFX.boom();
   burst(d.x,MAT-20,50,[GOLD,'#ff7a00','#fff'],16,{type:'star'});
-  if(c.ft==='punch'||c.ft==='backkick'){
-    const dir=Math.sign(d.x-a.x)||1;speedT=1.1;
-    await Promise.all([knockDown(d,dir*360,.8,1,190),wait(.35).then(()=>anim(a,{...POSE.idle,sx:1,rot:0},.3))]);
-    ropeBulge[dir>0?1:0]=1;SFX.boing();faceTo(a,d);
+  if(c.ft==='flash'||c.ft==='backspin'){
+    const dir=c.ft==='flash'?flashDir:(Math.sign(d.x-a.x)||1);speedT=1.1;
+    await Promise.all([c.ft==='flash'?knockDown(d,-dir*70,.6,0,50):knockDown(d,dir*360,.8,1,190),wait(.35).then(()=>anim(a,{...POSE.idle,sx:1,rot:0,y:standY(a)},.3))]);
+    if(c.ft!=='flash'){ropeBulge[dir>0?1:0]=1;SFX.boing()}faceTo(a,d);
   }
   else if(c.ft==='spear'){await Promise.all([knockDown(d,f2(a)*200,.55,0,90),anim(a,{rot:0},.3)])}
   else if(c.ft==='pile'){await Promise.all([knockDown(d,a.face*60,.4,0,20),anim(a,{y:standY(a),...POSE.idle},.4)])}
@@ -1336,6 +1339,9 @@ function drawEffects(dt){
     p.t+=dt;const fk=dt*60;p.vy+=p.g*fk;p.x+=p.vx*fk;p.y+=p.vy*fk;p.rot+=p.vr*fk;p.vx*=Math.pow(.98,fk);
     const a=clamp(1-p.t/p.life,0,1);ctx.globalAlpha=a;
     if(p.type==='star'){ctx.fillStyle=p.col;star(p.x,p.y,p.r,p.rot)}
+    else if(p.type==='bolt'){const q=p.t/p.life;ctx.lineJoin='round';ctx.lineCap='round';
+      for(const[w,col]of[[26*(1-q)+2,'rgba(255,200,58,.55)'],[9*(1-q)+1,'#fff8c4']]){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(p.x,p.y);
+        const n=9;for(let i=1;i<=n;i++){const xx=lerp(p.x,p.x1,i/n);ctx.lineTo(xx,p.y+(i<n?R(-34,34):0))}ctx.stroke()}}
     else if(p.type==='spark'){ctx.strokeStyle=p.col;ctx.lineWidth=p.r;ctx.lineCap='round';ln(p.x,p.y,p.x-p.vx*1.6,p.y-p.vy*1.6)}
     else if(p.type==='ring'){const q=p.t/p.life,rad=p.r+q*p.grow*8;ctx.strokeStyle=p.col;ctx.lineWidth=14*(1-q)+1;ctx.beginPath();ctx.ellipse(p.x,p.y,rad,rad*(p.flat||1),0,0,TAU);ctx.stroke()}
     else if(p.type==='sweat'){ctx.fillStyle=p.col;ctx.beginPath();ctx.ellipse(p.x,p.y,p.r*.7,p.r,Math.atan2(p.vy,p.vx)+PI/2,0,TAU);ctx.fill()}
