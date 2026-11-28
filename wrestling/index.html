@@ -280,7 +280,30 @@ const MV={
   sound:{slap:'페이더 싸대기',slap3:'EQ 왕복 싸대기',drop:'서브우퍼 드롭킥',cl:'케이블 클로스라인',sup:'믹서 수플렉스',slam:'스피커 바디슬램',top:'콘솔 위 엘보 드롭',chair:'음향 부스 의자 공격',head:'하울링 박치기',hip:'저음 부스트 엉덩이 프레스',lock:'케이블 꼬기 헤드락',tickle:'리버브 간지럼',taunt:'마이크 체크'},
   promo:{slap:'좋아요 싸대기',slap3:'스토리 왕복 싸대기',drop:'인스타 드롭킥',cl:'해시태그 클로스라인',sup:'릴스 수플렉스',slam:'포스터 바디슬램',top:'라이브 엘보 드롭',chair:'셀카봉 공격',head:'알고리즘 박치기',hip:'바이럴 엉덩이 프레스',lock:'팔로우 헤드락',tickle:'댓글 간지럼',taunt:'셀카 타임'},
 };
-function mn(a,k,def){return (MV[a.ck]&&MV[a.ck][k])||def}
+/* 기술 이름 추가분: 새 기술 + 같은 기술의 다른 이름(랜덤) + 대사 */
+Object.assign(MV.pres,{corner:'회장실 10연타',whip:'회의실 던지기',spin:'회장 돌려차기',splash:'임원회의 보디프레스',swing:'회장 권한 자이언트 스윙'});
+MV.pres.slap=[MV.pres.slap,'의사봉 싸대기'];MV.pres.drop=[MV.pres.drop,'회칙 개정 드롭킥'];MV.pres.cl=[MV.pres.cl,'집합 명령 클로스라인'];MV.pres.sup=[MV.pres.sup,'연임 수플렉스'];CH.pres.taunts.push('내가 회장이다','이의 없죠?');
+Object.assign(MV.vice,{corner:'건배사 10연타',whip:'2차 가자 던지기',spin:'취권 돌려차기',splash:'테이블 보디프레스',swing:'회장 대행 자이언트 스윙'});
+MV.vice.slap=[MV.vice.slap,'취중 싸대기'];MV.vice.drop=[MV.vice.drop,'폭탄주 드롭킥'];MV.vice.cl=[MV.vice.cl,'3차 클로스라인'];MV.vice.sup=[MV.vice.sup,'숙취 수플렉스'];CH.vice.taunts.push('회장님 보고 계세요?','한 잔 더!');
+Object.assign(MV.cm,{corner:'회비 독촉 10연타',whip:'연체료 던지기',spin:'계산기 돌려차기',splash:'적자 보디프레스',swing:'예산 집행 자이언트 스윙'});
+MV.cm.slap=[MV.cm.slap,'카드값 싸대기'];MV.cm.drop=[MV.cm.drop,'환불 불가 드롭킥'];MV.cm.cl=[MV.cm.cl,'통장 잔고 클로스라인'];MV.cm.sup=[MV.cm.sup,'결산 수플렉스'];CH.cm.taunts.push('영수증 없으면 자비','회비는 선입금');
+Object.assign(MV.scribe,{corner:'타자 10연타',whip:'공지 전달 던지기',spin:'펜 돌리기 킥',splash:'회의록 보디프레스',swing:'단톡방 자이언트 스윙'});
+MV.scribe.slap=[MV.scribe.slap,'오타 싸대기'];MV.scribe.drop=[MV.scribe.drop,'전체공지 드롭킥'];MV.scribe.cl=[MV.scribe.cl,'공지 필독 클로스라인'];MV.scribe.sup=[MV.scribe.sup,'수정본 수플렉스'];CH.scribe.taunts.push('방금 발언 기록됨','공지 읽어주세요');
+Object.assign(MV.vocal,{corner:'고음 10연타',whip:'무대 던지기',spin:'턴 돌려차기',splash:'스테이지 다이브 프레스',swing:'바이브레이션 자이언트 스윙'});
+MV.vocal.slap=[MV.vocal.slap,'삑사리 싸대기'];MV.vocal.drop=[MV.vocal.drop,'샤우팅 드롭킥'];MV.vocal.cl=[MV.vocal.cl,'하이노트 클로스라인'];MV.vocal.sup=[MV.vocal.sup,'가성 수플렉스'];CH.vocal.taunts.push('이번 곡은요~','소리 질러!!');
+Object.assign(MV.drum,{corner:'드럼 롤 10연타',whip:'카운트 던지기',spin:'스틱 돌려차기',splash:'베이스드럼 프레스',swing:'투베이스 자이언트 스윙'});
+MV.drum.slap=[MV.drum.slap,'하이햇 싸대기'];MV.drum.drop=[MV.drum.drop,'셔플 드롭킥'];MV.drum.cl=[MV.drum.cl,'라이드 클로스라인'];MV.drum.sup=[MV.drum.sup,'고스트노트 수플렉스'];CH.drum.taunts.push('클릭 켜!','박자 내가 정한다');
+Object.assign(MV.bass,{corner:'슬랩 10연타',whip:'그루브 던지기',spin:'넥 돌려차기',splash:'저음 보디프레스',swing:'프렛리스 자이언트 스윙'});
+MV.bass.slap=[MV.bass.slap,'핑거 스냅 싸대기'];MV.bass.drop=[MV.bass.drop,'옥타브 드롭킥'];MV.bass.cl=[MV.bass.cl,'워킹베이스 클로스라인'];MV.bass.sup=[MV.bass.sup,'드롭D 수플렉스'];CH.bass.taunts.push('베이스 존재감 보여줌','둥둥둥둥');
+Object.assign(MV.gtr,{corner:'속주 10연타',whip:'피드백 던지기',spin:'기타 돌려차기',splash:'앰프 다이브 프레스',swing:'헤드머신 자이언트 스윙'});
+MV.gtr.slap=[MV.gtr.slap,'뮤트 싸대기'];MV.gtr.drop=[MV.gtr.drop,'태핑 드롭킥'];MV.gtr.cl=[MV.gtr.cl,'바레코드 클로스라인'];MV.gtr.sup=[MV.gtr.sup,'하모닉스 수플렉스'];CH.gtr.taunts.push('솔로 한 번 더','피크 어디 갔지');
+Object.assign(MV.keys,{corner:'아르페지오 10연타',whip:'코드 진행 던지기',spin:'피아노 돌려차기',splash:'그랜드피아노 프레스',swing:'회전 건반 자이언트 스윙'});
+MV.keys.slap=[MV.keys.slap,'흰건반 싸대기'];MV.keys.drop=[MV.keys.drop,'검은건반 드롭킥'];MV.keys.cl=[MV.keys.cl,'아르페지오 클로스라인'];MV.keys.sup=[MV.keys.sup,'피아노 수플렉스'];CH.keys.taunts.push('반음 올릴게','패드 깔아');
+Object.assign(MV.sound,{corner:'페이더 10연타',whip:'모니터 던지기',spin:'노브 돌려차기',splash:'스피커 보디프레스',swing:'케이블 자이언트 스윙'});
+MV.sound.slap=[MV.sound.slap,'노이즈 싸대기'];MV.sound.drop=[MV.sound.drop,'딜레이 드롭킥'];MV.sound.cl=[MV.sound.cl,'팬텀 전원 클로스라인'];MV.sound.sup=[MV.sound.sup,'컴프레서 수플렉스'];CH.sound.taunts.push('원 투 원 투','라인 다시 꽂아');
+Object.assign(MV.promo,{corner:'좋아요 10연타',whip:'리그램 던지기',spin:'필터 돌려차기',splash:'피드 보디프레스',swing:'알고리즘 자이언트 스윙'});
+MV.promo.slap=[MV.promo.slap,'태그 싸대기'];MV.promo.drop=[MV.promo.drop,'공유하기 드롭킥'];MV.promo.cl=[MV.promo.cl,'스토리 클로스라인'];MV.promo.sup=[MV.promo.sup,'하이라이트 수플렉스'];CH.promo.taunts.push('이거 릴스각','팔로우 부탁');
+function mn(a,k,def){const v=MV[a.ck]&&MV[a.ck][k];return Array.isArray(v)?pick(v):(v||def)}
 
 
 function shade(hex,amt){const n=parseInt(hex.slice(1),16);let r=(n>>16)+amt,g=((n>>8)&255)+amt,b=(n&255)+amt;
@@ -664,6 +687,7 @@ function drawRef(){
 /* =========================================================
    이펙트
    ========================================================= */
+let extras=[],darkOn=false,chicken=null;
 let parts=[],texts=[],banners=[],shake=0,whiteFlash=0,countDisp=null,ghosts=[],ropeBulge=[0,0],slippers=[];
 function burst(x,y,n,col,spd=8,opt={}){for(let i=0;i<n;i++){const a=rnd()*TAU,v=R(spd*.3,spd);
   parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(opt.up||0),g:opt.g??.35,life:opt.life??R(.4,.8),t:0,col:pick([].concat(col)),r:R(opt.r?.[0]??4,opt.r?.[1]??9),type:opt.type||'dot',rot:rnd()*TAU,vr:R(-.3,.3)})}}
@@ -874,8 +898,81 @@ const MOVES=[
     popText('+4',a.x,a.y-230,'#4ade80',52,.9,{rot:0,vy:-1.2});
     await pose(a,'idle');return{};
   }},
+  {w:5,name:'코너',fn:async(a,d)=>{
+    banner(mn(a,'corner','코너 10연타'),sideCol(a),{sub:a.team+' · '+a.c.name});
+    await approach(a,d,100);
+    const cx=d.x<960?XMIN-30:XMAX+30,dir=Math.sign(cx-d.x)||1;
+    await anim(a,{armF:1.7,armB:1.5},.1);
+    await Promise.all([anim(d,{x:cx,rot:.18*dir},.35,EZ.out),runTo(a,cx-dir*95,1100,true)]);
+    ropeBulge[cx<960?0:1]=.8;SFX.boing();faceTo(a,d);
+    for(let i=1;i<=10;i++){const k=i%2?'armF':'armB';a[k]=1.65;d.rot=.18*dir+(i%2?.07:-.07);
+      hit(a,d,1,i+'!',{size:54+i*5,shake:3+i,sfx:SFX.slap});cheer(.06);await wait(.1);a[k]=.7;await wait(.05)}
+    await anim(a,{armF:2.9},.15);await anim(a,{armF:1.4},.07,EZ.in);
+    hit(a,d,2,'퍽!!',{shake:16});
+    d.down=true;await anim(d,{rot:-PI/2*d.face,y:downY(d)},.4,EZ.out);
+    await pose(a,'idle');return{downed:d};
+  }},
+  {w:5,name:'던지기',fn:async(a,d)=>{
+    banner(mn(a,'whip','로프 던지기'),sideCol(a),{sub:a.team+' · '+a.c.name});
+    await approach(a,d,70);await pose(a,'grab',.12);
+    const f=a.face,ropeX=f>0?XMAX+45:XMIN-45;SFX.whoosh();
+    d.face=f;d.run=true;await anim(d,{x:ropeX},Math.max(.15,Math.abs(ropeX-d.x)/1300),EZ.lin);
+    ropeBulge[f>0?1:0]=1;SFX.boing();d.face=-f;await pose(a,'idle',.05);
+    const tx=a.x+f*110;await anim(d,{x:tx},Math.max(.15,Math.abs(tx-ropeX)/1400),EZ.lin);d.run=false;
+    a.legF=1.7;hit(a,d,RI(9,12),pick(['뻥!!','빡!!']),{shake:18});
+    await knockDown(d,f*140,.5,0,95);a.legF=.26;await pose(a,'idle');
+    return{downed:d};
+  }},
+  {w:6,name:'돌려차기',fn:async(a,d)=>{
+    banner(mn(a,'spin','돌려차기'),sideCol(a),{sub:a.team+' · '+a.c.name});
+    await approach(a,d,135);SFX.whoosh();
+    await tween(.38,p=>{a.sx=Math.cos(p*TAU);a.legF=lerp(.3,1.8,p);a.y=standY(a)-Math.sin(p*PI)*30},EZ.io);a.sx=1;
+    hit(a,d,RI(8,11),'촤악!!',{shake:16});
+    if(rnd()<.55){await knockDown(d,a.face*120,.45,.5,70);a.legF=.26;await pose(a,'idle');return{downed:d}}
+    await Promise.all([anim(d,{x:clampX(d.x+a.face*70)},.25),anim(a,{legF:.26},.2)]);d.dizzyT=gt+1.2;return{};
+  }},
+  {w:5,name:'보디프레스',fn:async(a,d)=>{
+    if(!d.down){await approach(a,d,105);await anim(a,{armF:1.6},.08);hit(a,d,2,'퍽');await knockDown(d,a.face*60,.35);await pose(a,'idle')}
+    banner(mn(a,'splash','러닝 보디 프레스'),sideCol(a),{sub:a.team+' · '+a.c.name});
+    faceTo(a,d);await runTo(a,d.x-a.face*380,1100);faceTo(a,d);await wait(.1);
+    await runTo(a,d.x-a.face*210,1500);faceTo(a,d);
+    const x0=a.x,y0=a.y,f=a.face,tx=d.x;SFX.whoosh();a.armF=2.6;a.armB=2.4;
+    await tween(.45,p=>{a.x=lerp(x0,tx,p);a.y=lerp(y0,downY(a)-38,p)-Math.sin(p*PI)*110;a.rot=PI/2*f*Math.min(1,p*1.5)},EZ.lin);
+    a.down=true;a.rot=PI/2*f;
+    hit(a,d,RI(10,13),'철퍼덕!!',{shake:22});
+    burst(d.x,MAT,16,['#cfd6e4','#fff'],7,{type:'dust',g:-.02,life:.7});
+    return{downed:d};
+  }},
+  {w:4,name:'자이언트스윙',fn:async(a,d)=>{
+    if(!d.down){await approach(a,d,105);await anim(a,{armF:1.6},.08);hit(a,d,2,'퍽');await knockDown(d,a.face*60,.35);await pose(a,'idle')}
+    banner(mn(a,'swing','자이언트 스윙'),sideCol(a),{sub:a.team+' · '+a.c.name});
+    const fx=clampX(d.x+d.face*95);await runTo(a,fx,900);faceTo(a,d);await pose(a,'grab',.12);
+    const cx=a.x,y0=d.y,yr=standY(a)-60;let lap=0;
+    await tween(2.0,p=>{const an=p*TAU*3.5;a.sx=Math.cos(an)>0?1:-1;
+      d.x=cx+Math.cos(an)*125;d.y=lerp(y0,yr,Math.min(1,p*5));d.face=Math.cos(an)>0?-1:1;d.rot=-PI/2*d.face;
+      const l=Math.floor(an/TAU);if(l>lap){lap=l;popText(lap+'바퀴!',cx,a.y-260,'#fff',64);cheer(.3)}
+      if(rnd()<.3)burst(cx+R(-140,140),MAT-6,1,['#e5e7eb'],3,{type:'dust',g:-.03})},EZ.io);
+    a.sx=1;const dir=d.x>cx?1:-1;const x0=d.x,tx=clampX(cx+dir*360);SFX.whoosh();
+    await tween(.45,p=>{d.x=lerp(x0,tx,p);d.y=lerp(yr,downY(d),p)-Math.sin(p*PI)*90;d.rot=-PI/2*d.face},EZ.out);
+    hit(a,d,RI(10,13),'휘이익~ 쾅!!',{shake:20});
+    a.dizzyT=gt+1.6;say(a,'어지러워...',1.2);await pose(a,'idle');
+    return{downed:d};
+  }},
 ];
 
+async function reversal2(a,d){
+  await approach(a,d,110);
+  await anim(a,{armF:2.7},.15);
+  await Promise.all([anim(a,{armF:1.5},.08),anim(d,{armF:1.6,armB:1.4},.08)]);
+  banner('잡았다!',sideCol(d),{sub:d.team+' · '+d.c.name});const[hx,hy]=headPos(a);popText('턱!',hx,hy-40,'#fff',80);
+  await wait(.3);
+  const x0=a.x,y0=a.y,tx=clampX(d.x-d.face*130),f=a.face;a.down=true;SFX.whoosh();
+  await tween(.55,p=>{a.x=lerp(x0,tx,p);a.y=lerp(y0,downY(a),p)-Math.sin(p*PI)*170;a.rot=-p*1.5*PI*f},EZ.io);
+  a.rot=-PI/2*a.face;
+  hit(d,a,RI(6,8),'쾅!!',{shake:18});
+  await pose(d,'idle');
+  return{downed:a};
+}
 async function reversal(a,d){
   banner('회피!',sideCol(d),{sub:d.team});
   faceTo(a,d);await runTo(a,d.x-a.face*300,1100);faceTo(a,d);
@@ -974,6 +1071,44 @@ const EVENTS=[
     await Promise.all([anim(A,{rot:0,y:standY(A),...POSE.idle},.18),anim(B,{rot:0,y:standY(B),...POSE.idle},.18)]);
     A.down=B.down=false;
   },
+  async()=>{ // 운영진 난입
+    const pool=CH_KEYS.filter(k=>k!==A.ck&&k!==B.ck);const k=pick(pool);const fromL=rnd()<.5;
+    const C=mkF(2,'',k);C.x=fromL?-160:W+160;C.face=fromL?1:-1;extras.push(C);
+    banner(CH[k].name+' 난입!!','#facc15',{dur:1.6,sub:'관객석에서 뛰어듦'});cheer(.9);SFX.boom();
+    const t=rnd()<.5?A:B;const tx=clampX(t.x-(fromL?1:-1)*115);
+    await runTo(C,tx,1100,true);faceTo(C,t);say(C,pick(C.c.taunts),1.2);await wait(.3);
+    await anim(C,{armF:2.8},.15);await anim(C,{armF:1.2},.07,EZ.in);
+    hit(null,t,RI(3,4),mn(C,'slap','난입 싸대기'),{size:70});
+    if(rnd()<.5)await knockDown(t,C.face*90,.4);
+    await wait(.3);popText('심판: 나가!!',ref.x,ref.y-220,'#fff',60);
+    await runTo(C,fromL?-200:W+200,1200,true);extras=extras.filter(e=>e!==C);
+  },
+  async()=>{ // 정전
+    banner('정전!!','#94a3b8',{dur:1});await wait(.6);darkOn=true;SFX.boom();
+    for(let i=0;i<7;i++){await wait(.3);const t=rnd()<.5?A:B;t.hp=Math.max(0,t.hp-2);t.hurtT=gt+.5;
+      popText(pick(['퍽!','으악!','누구야!','악!','쾅!','내 발!','아야!']),R(650,1270),R(470,700),'#fff',80);SFX.hit(.6);shake=10}
+    await wait(.4);darkOn=false;whiteFlash=.35;popText('불 켜짐',960,470,'#fde047',90);
+    A.dizzyT=B.dizzyT=gt+1.4;await wait(.5);
+  },
+  async()=>{ // 치킨 배달
+    banner('치킨 배달 왔습니다~','#fb923c',{dur:1.4});
+    const box={x:960,y:-120};chicken=box;await tween(.7,p=>{box.y=lerp(-120,MAT-34,p)},EZ.in);SFX.hit(.4);shake=6;
+    const w=rnd()<.5?A:B,l=pair(w),sw=w.x<960?-1:1,sl=-sw;
+    await Promise.all([runTo(w,960+sw*55,1300,true),runTo(l,960+sl*190,650,true)]);
+    faceTo(w,box);faceTo(l,box);chicken=null;w.prop='cup';w.happyT=gt+1.5;
+    popText('냠냠!!',w.x,w.y-230,'#fb923c',70);say(l,'내 닭다리...',1.3);
+    w.hp=Math.min(100,w.hp+7);popText('+7',w.x+60,w.y-180,'#4ade80',52,.9,{rot:0,vy:-1.2});
+    await wait(1.2);w.prop=null;
+  },
+  async()=>{ // 단체 사진
+    banner('단체 사진 찍을게요~','#f9a8d4',{dur:1.4});
+    await Promise.all([runTo(A,840),runTo(B,1080),anim(ref,{x:960},.4)]);faceTo(A,B);faceTo(B,A);
+    await Promise.all([pose(A,'up'),pose(B,'up'),anim(ref,{raise:1},.3)]);A.happyT=B.happyT=gt+2.2;
+    popText('하나 둘 셋!',960,360,'#fff',80);await wait(1);
+    whiteFlash=1;SFX.pop();popText('찰칵!',960,430,'#fff',130);await wait(.7);
+    popText('다시 싸워!!',960,520,'#ef4444',100);SFX.bell(1);
+    await Promise.all([pose(A,'idle'),pose(B,'idle'),anim(ref,{raise:0},.2)]);
+  },
 ];
 
 /* ---------- 핀폴 ---------- */
@@ -1016,7 +1151,7 @@ async function pinSeq(a,d,fin){
 async function startMatch(k1,k2){
   initAudio();
   const id=++runId;tweens=[];parts=[];texts=[];banners=[];ghosts=[];slippers=[];countDisp=null;timeScale=1;
-  camFocus=null;cutIn=null;hitStop=slowT=speedT=0;cam.punch=0;
+  camFocus=null;cutIn=null;hitStop=slowT=speedT=0;cam.punch=0;extras=[];darkOn=false;chicken=null;
   prize=document.getElementById('prize').value.trim()||'술 한 병';
   if(!k1){const keys=CH_KEYS.filter(k=>k!==k2);k1=pick(keys)}
   if(!k2){const keys=CH_KEYS.filter(k=>k!==k1);k2=pick(keys)}
@@ -1043,13 +1178,13 @@ async function fightLoop(id){
   while(true){
     if(id!==runId)return;
     const el=gt-matchT0;
-    if(events<1&&el>8&&el<38&&rnd()<.08){events++;await pick(EVENTS)();await recover();await wait(.3);continue}
+    if(events<2&&el>6&&el<40&&rnd()<.1){events++;await pick(EVENTS)();await recover();await wait(.3);continue}
     const a=rnd()<.5?A:B,d=pair(a);
     if(el>=50)a.mom=100;
     faceTo(a,d);faceTo(d,a);
     let res;
     if(a.mom>=100){a.mom=0;res=await finisher(a,d)}
-    else if(rnd()<.1)res=await reversal(a,d);
+    else if(rnd()<.11)res=await(rnd()<.5?reversal:reversal2)(a,d);
     else{const tot=MOVES.reduce((s,m)=>s+m.w,0);let r=rnd()*tot,m=MOVES[0];for(const mv of MOVES){r-=mv.w;if(r<=0){m=mv;break}}res=await m.fn(a,d)}
     const loser=res.downed;
     if(loser){
@@ -1203,13 +1338,13 @@ function drawTexts(dt){
     ctx.translate(t.x,t.y);ctx.rotate(t.rot);ctx.scale(sc,sc);outlinedText(t.text,0,0,t.size,t.col,t.stroke);ctx.restore()}
   texts=texts.filter(t=>t.t<t.life);
   // 말풍선
-  for(const f of[A,B]){if(!f||!f.bubble||gt>f.bubble.until)continue;const[hx,hy]=headPos(f);
+  for(const f of[A,B,...extras]){if(!f||!f.bubble||gt>f.bubble.until)continue;const[hx,hy]=headPos(f);
     ctx.font=`36px ${FONT_J}`;const w=ctx.measureText(f.bubble.text).width+44;const bx=clamp(hx,w/2+20,W-w/2-20),by=Math.min(hy-110,f.y-250);
     ctx.save();rr(bx-w/2,by-36,w,64,22);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=4;ctx.strokeStyle=OUT;ctx.stroke();
     ctx.beginPath();ctx.moveTo(bx-12,by+27);ctx.lineTo(hx,by+60);ctx.lineTo(bx+14,by+27);ctx.fillStyle='#fff';ctx.fill();ctx.stroke();ctx.fillRect(bx-10,by+24,22,6);
     ctx.fillStyle='#111';ctx.textAlign='center';ctx.fillText(f.bubble.text,bx,by+10);ctx.restore()}
   // 어지러움 별
-  for(const f of[A,B]){if(!f||gt>f.dizzyT)continue;const[hx,hy]=headPos(f);for(let i=0;i<3;i++){const a=gt*6+i*TAU/3;ctx.fillStyle='#ffe066';star(hx+Math.cos(a)*48,hy-60+Math.sin(a)*14,11,a)}}
+  for(const f of[A,B,...extras]){if(!f||gt>f.dizzyT)continue;const[hx,hy]=headPos(f);for(let i=0;i<3;i++){const a=gt*6+i*TAU/3;ctx.fillStyle='#ffe066';star(hx+Math.cos(a)*48,hy-60+Math.sin(a)*14,11,a)}}
 }
 function drawBanner(){
   const b=banners[0];if(!b)return;const p=(gt-b.t0)/b.dur;if(p>1)return;
@@ -1398,8 +1533,12 @@ function frame(now){
       ghosts=ghosts.filter(g=>g.t<.2);
       const order=[A,B].sort((p,q)=>(q.down?1:0)-(p.down?1:0));
       drawRef();for(const f of order)drawFighter(f);
+      for(const e of extras){drawShadow(e);drawFighter(e)}
+      if(chicken){ctx.save();ctx.translate(chicken.x,chicken.y);rr(-46,-34,92,60,8);fillStroke('#dc2626',5);ctx.fillStyle='#fff';ctx.font=`28px ${FONT_B}`;ctx.textAlign='center';ctx.fillText('치킨',0,8);
+        ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=4;for(let i=0;i<3;i++){const o=(gt+i/3)%1;ctx.globalAlpha=1-o;ln(-20+i*20,-44-o*40,-14+i*20,-64-o*40)}ctx.globalAlpha=1;ctx.restore()}
     }else drawRef();
     drawRingFront();
+    if(darkOn){ctx.fillStyle='rgba(2,2,12,.95)';ctx.fillRect(-2000,-2000,6000,6000)}
     drawEffects(pdt);drawTexts(pdt);
     ctx.restore();
     if(phase!=='setup'){drawDanger();drawSpeed();drawHUD();drawCount();drawBanner();drawCutIn(rdt)}
@@ -1443,7 +1582,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','
 function backToSetup(){
   bgmStop(.3);
   runId++;tweens=[];running=false;phase='setup';A=B=null;banners=[];texts=[];countDisp=null;matchEnd=0;
-  camFocus=null;cutIn=null;hitStop=slowT=speedT=0;cam.punch=0;
+  camFocus=null;cutIn=null;hitStop=slowT=speedT=0;cam.punch=0;extras=[];darkOn=false;chicken=null;
   ref.x=960;ref.y=refStandY();ref.kneel=0;ref.arm=0;ref.raise=0;ref.face=1;
   show('result',false);show('setup',true);document.getElementById('ctl').classList.remove('show');
   document.getElementById('prize').value='';prize='';sel=[];renderTeams();renderHist();
