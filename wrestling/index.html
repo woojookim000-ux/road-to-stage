@@ -266,6 +266,22 @@ const CH={
     fin:'라이브 방송 탑로프 다이브',ft:'top',taunts:['이거 찍는다','좋아요 눌러!','홍보 포스터 각','지금 라이브 중']},
 };
 const CH_KEYS=Object.keys(CH);
+/* 캐릭터별 기술 이름 (화면 표시용, 승패와 무관) */
+const MV={
+  pres:{slap:'회장 직권 싸대기',slap3:'결재 반려 왕복 싸대기',drop:'임기 만료 드롭킥',cl:'총회 소집 클로스라인',sup:'탄핵 거부 수플렉스',slam:'안건 상정 바디슬램',top:'회장석 다이브 엘보',chair:'회장석 의자 공격',head:'권위의 박치기',hip:'회장 엉덩이 프레스',lock:'정기회의 헤드락',tickle:'공약 남발 간지럼',taunt:'회장 연설'},
+  vice:{slap:'대리 결재 싸대기',slap3:'대리 왕복 싸대기',drop:'원샷 드롭킥',cl:'2인자의 클로스라인',sup:'건배사 수플렉스',slam:'소주 박스 바디슬램',top:'테이블 위 엘보 드롭',chair:'술자리 의자 공격',head:'짠! 박치기',hip:'부회장 엉덩이 프레스',lock:'러브샷 헤드락',tickle:'술게임 간지럼',taunt:'건배 제의'},
+  cm:{slap:'영수증 싸대기',slap3:'N빵 왕복 싸대기',drop:'회비 독촉 드롭킥',cl:'미납 경고 클로스라인',sup:'정산 수플렉스',slam:'장부 바디슬램',top:'예산 삭감 엘보 드롭',chair:'금고 의자 공격',head:'이자 박치기',hip:'적자 엉덩이 프레스',lock:'계좌 동결 헤드락',tickle:'환급금 간지럼',taunt:'입금 확인'},
+  scribe:{slap:'회의록 싸대기',slap3:'속기 왕복 싸대기',drop:'공지 올림 드롭킥',cl:'안건 정리 클로스라인',sup:'회의록 수정 수플렉스',slam:'출석부 바디슬램',top:'공지사항 엘보 드롭',chair:'서기석 의자 공격',head:'맞춤법 박치기',hip:'단톡방 엉덩이 프레스',lock:'읽씹 금지 헤드락',tickle:'필기 간지럼',taunt:'공지 투척'},
+  vocal:{slap:'음정 교정 싸대기',slap3:'비브라토 왕복 싸대기',drop:'고음 드롭킥',cl:'마이크 클로스라인',sup:'샤우팅 수플렉스',slam:'애드리브 바디슬램',top:'무대 다이브 엘보',chair:'마이크 스탠드 공격',head:'두성 박치기',hip:'앵콜 엉덩이 프레스',lock:'호흡 조절 헤드락',tickle:'가성 간지럼',taunt:'떼창 유도'},
+  drum:{slap:'스네어 싸대기',slap3:'16비트 왕복 싸대기',drop:'더블베이스 드롭킥',cl:'심벌 크래시 클로스라인',sup:'필인 수플렉스',slam:'킥드럼 바디슬램',top:'하이햇 엘보 드롭',chair:'드럼 의자 공격',head:'스틱 박치기',hip:'드럼통 엉덩이 프레스',lock:'박자 고정 헤드락',tickle:'림샷 간지럼',taunt:'스틱 돌리기'},
+  bass:{slap:'슬랩 싸대기',slap3:'핑거링 왕복 싸대기',drop:'저음 드롭킥',cl:'4현 클로스라인',sup:'그루브 수플렉스',slam:'앰프 바디슬램',top:'저음역 엘보 드롭',chair:'앰프 의자 공격',head:'둥둥 박치기',hip:'로우톤 엉덩이 프레스',lock:'루트음 헤드락',tickle:'하모닉스 간지럼',taunt:'아무도 모르는 베이스 솔로'},
+  gtr:{slap:'피킹 싸대기',slap3:'속주 왕복 싸대기',drop:'디스토션 드롭킥',cl:'파워코드 클로스라인',sup:'초킹 수플렉스',slam:'이펙터 바디슬램',top:'앰프 위 엘보 드롭',chair:'기타 스탠드 공격',head:'헤드뱅잉 박치기',hip:'와우페달 엉덩이 프레스',lock:'줄 감기 헤드락',tickle:'트레몰로 간지럼',taunt:'기타 솔로'},
+  keys:{slap:'건반 싸대기',slap3:'트릴 왕복 싸대기',drop:'서스테인 드롭킥',cl:'옥타브 클로스라인',sup:'전조 수플렉스',slam:'코드 바디슬램',top:'건반 위 엘보 드롭',chair:'피아노 의자 공격',head:'스타카토 박치기',hip:'페달 엉덩이 프레스',lock:'화음 헤드락',tickle:'도레미 간지럼',taunt:'신스 솔로'},
+  sound:{slap:'페이더 싸대기',slap3:'EQ 왕복 싸대기',drop:'서브우퍼 드롭킥',cl:'케이블 클로스라인',sup:'믹서 수플렉스',slam:'스피커 바디슬램',top:'콘솔 위 엘보 드롭',chair:'음향 부스 의자 공격',head:'하울링 박치기',hip:'저음 부스트 엉덩이 프레스',lock:'케이블 꼬기 헤드락',tickle:'리버브 간지럼',taunt:'마이크 체크'},
+  promo:{slap:'좋아요 싸대기',slap3:'스토리 왕복 싸대기',drop:'인스타 드롭킥',cl:'해시태그 클로스라인',sup:'릴스 수플렉스',slam:'포스터 바디슬램',top:'라이브 엘보 드롭',chair:'셀카봉 공격',head:'알고리즘 박치기',hip:'바이럴 엉덩이 프레스',lock:'팔로우 헤드락',tickle:'댓글 간지럼',taunt:'셀카 타임'},
+};
+function mn(a,k,def){return (MV[a.ck]&&MV[a.ck][k])||def}
+
 
 function shade(hex,amt){const n=parseInt(hex.slice(1),16);let r=(n>>16)+amt,g=((n>>8)&255)+amt,b=(n&255)+amt;
   r=clamp(r,0,255);g=clamp(g,0,255);b=clamp(b,0,255);return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)}
@@ -721,7 +737,7 @@ function say(f,text,dur=1.4){f.bubble={text,until:gt+dur}}
 /* ---------- 기술들 ---------- */
 const MOVES=[
   {w:10,name:'싸대기',fn:async(a,d)=>{
-    const n=rnd()<.4?3:1;if(n===3)banner('왕복 싸대기',sideCol(a),{sub:a.team});else banner('싸대기',sideCol(a),{sub:a.team});
+    const n=rnd()<.4?3:1;banner(n===3?mn(a,'slap3','왕복 싸대기'):mn(a,'slap','싸대기'),sideCol(a),{sub:a.team+' · '+a.c.name});
     await approach(a,d,115);
     for(let i=0;i<n;i++){
       await anim(a,{armF:2.8},.16);await anim(a,{armF:.9},.07,EZ.in);
@@ -733,7 +749,7 @@ const MOVES=[
     return{};
   }},
   {w:9,name:'드롭킥',fn:async(a,d)=>{
-    banner('드롭킥',sideCol(a),{sub:a.team});
+    banner(mn(a,'drop','드롭킥'),sideCol(a),{sub:a.team+' · '+a.c.name});
     faceTo(a,d);await runTo(a,d.x-a.face*400,1100);faceTo(a,d);await wait(.1);
     await runTo(a,d.x-a.face*240,1400);
     const x0=a.x,tx=d.x-a.face*75,y0=a.y,f=a.face;SFX.whoosh();
@@ -743,7 +759,7 @@ const MOVES=[
     return{downed:d};
   }},
   {w:9,name:'클로스라인',fn:async(a,d)=>{
-    banner('로프 반동 클로스라인',sideCol(a),{sub:a.team});
+    banner(mn(a,'cl','로프 반동 클로스라인'),sideCol(a),{sub:a.team+' · '+a.c.name});
     faceTo(a,d);const side=a.face>0?0:1;
     await runTo(a,a.face>0?XMIN-35:XMAX+35,1200,true);
     ropeBulge[side]=1;SFX.boing();
@@ -759,7 +775,7 @@ const MOVES=[
     return{downed:d};
   }},
   {w:9,name:'수플렉스',fn:async(a,d)=>{
-    banner(pick(['저먼 수플렉스','브레인버스터 수플렉스']),sideCol(a),{sub:a.team});
+    banner(mn(a,'sup','저먼 수플렉스'),sideCol(a),{sub:a.team+' · '+a.c.name});
     await approach(a,d,72);await pose(a,'grab',.15);
     for(let i=0;i<3;i++){d.x+=a.face*4;a.x-=a.face*4;await wait(.08);d.x-=a.face*4;a.x+=a.face*4;await wait(.08)}
     const cx=a.x,f=a.face,y0=d.y,yd=downY(d);d.down=true;d.legF=.4;d.armF=2.4;
@@ -771,7 +787,7 @@ const MOVES=[
     return{downed:d};
   }},
   {w:8,name:'바디슬램',fn:async(a,d)=>{
-    banner('바디슬램',sideCol(a),{sub:a.team});
+    banner(mn(a,'slam','바디슬램'),sideCol(a),{sub:a.team+' · '+a.c.name});
     await approach(a,d,72);await pose(a,'grab',.12);
     d.down=true;
     await Promise.all([pose(a,'lift',.4),anim(d,{x:a.x,y:standY(a)-180*a.sc,rot:-PI/2*d.face,legF:.9,legB:-.4,armF:2.2,armB:2.6},.45)]);
@@ -785,7 +801,7 @@ const MOVES=[
     if(!d.down){await approach(a,d,105);await anim(a,{armF:1.6},.08);hit(a,d,RI(3,4),'퍽');await knockDown(d,a.face*70,.35);await pose(a,'idle')}
     const cx=d.x<960?CORNER_R:CORNER_L;
     await runTo(a,cx,1000,true);
-    banner('탑로프 엘보 드롭',sideCol(a),{sub:a.team});
+    banner(mn(a,'top','탑로프 엘보 드롭'),sideCol(a),{sub:a.team+' · '+a.c.name});
     a.climb=true;await anim(a,{y:standY(a)-165},.55);a.climb=false;faceTo(a,d);
     await pose(a,'up',.2);say(a,pick(a.c.taunts),1);cheer(.4);await wait(.45);
     const miss=rnd()<.22;const x0=a.x,y0=a.y,f=a.face,tx=d.x;SFX.whoosh();
@@ -798,7 +814,7 @@ const MOVES=[
     return{downed:d};
   }},
   {w:5,name:'의자',fn:async(a,d)=>{
-    banner('접이식 의자 공격',sideCol(a),{sub:a.team});
+    banner(mn(a,'chair','접이식 의자 공격'),sideCol(a),{sub:a.team+' · '+a.c.name});
     await approach(a,d,125);
     burst(a.x,a.y-120,16,['#fff','#ddd'],6,{type:'dust',g:-.03});a.prop='chair';SFX.pop();
     await anim(a,{armF:3.1,armB:2.9},.35);await wait(.15);
@@ -810,7 +826,7 @@ const MOVES=[
     return{downed:d};
   }},
   {w:7,name:'박치기',fn:async(a,d)=>{
-    banner('박치기',sideCol(a),{sub:a.team});
+    banner(mn(a,'head','박치기'),sideCol(a),{sub:a.team+' · '+a.c.name});
     await approach(a,d,95);
     await anim(a,{rot:-.35*a.face},.3);
     await anim(a,{rot:.45*a.face,x:a.x+a.face*22},.08,EZ.in);
@@ -821,7 +837,7 @@ const MOVES=[
     return{};
   }},
   {w:7,name:'엉덩이',fn:async(a,d)=>{
-    banner('엉덩이 프레스',sideCol(a),{sub:a.team});
+    banner(mn(a,'hip','엉덩이 프레스'),sideCol(a),{sub:a.team+' · '+a.c.name});
     await approach(a,d,170);
     a.face*=-1;say(a,'흡...!',.6);await wait(.35);
     const x0=a.x,y0=a.y,tx=d.x+a.face*65;
@@ -833,7 +849,7 @@ const MOVES=[
     return{downed:d};
   }},
   {w:6,name:'헤드락',fn:async(a,d)=>{
-    banner('헤드락',sideCol(a),{sub:a.team});
+    banner(mn(a,'lock','헤드락'),sideCol(a),{sub:a.team+' · '+a.c.name});
     await approach(a,d,58);
     await Promise.all([anim(a,{armF:1.8,armB:1.6},.15),anim(d,{rot:.55*d.face,y:d.y+16,armF:2.6},.2)]);
     for(let i=0;i<3;i++){await wait(.4);hit(a,d,RI(2,3),'꽉!',{size:60,shake:4});d.legF=i%2?.9:-.2;d.legB=i%2?-.6:.5}
@@ -841,7 +857,7 @@ const MOVES=[
     return{};
   }},
   {w:4,name:'간지럼',fn:async(a,d)=>{
-    banner('간지럼 고문',sideCol(a),{sub:a.team});
+    banner(mn(a,'tickle','간지럼 고문'),sideCol(a),{sub:a.team+' · '+a.c.name});
     await approach(a,d,80);
     d.happyT=gt+1.6;
     await tween(1.4,p=>{a.armF=1.5+Math.sin(p*60)*.45;a.armB=1.3+Math.cos(p*60)*.45;d.sy=1+Math.sin(p*70)*.05;
@@ -851,7 +867,7 @@ const MOVES=[
     await pose(a,'idle');return{};
   }},
   {w:6,name:'도발',fn:async(a,d)=>{
-    banner('도발',sideCol(a),{sub:a.team});
+    banner(mn(a,'taunt','도발'),sideCol(a),{sub:a.team+' · '+a.c.name});
     await pose(a,'up',.25);say(a,pick(a.c.taunts),1.4);cheer(.6);
     await tween(1.1,p=>{a.sx=1+Math.sin(p*PI*4)*.08;a.sy=1-Math.sin(p*PI*4)*.05},EZ.lin);
     a.sx=a.sy=1;a.hp=Math.min(100,a.hp+4);a.mom=Math.min(100,a.mom+25);
