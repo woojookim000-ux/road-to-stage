@@ -93,7 +93,7 @@
    기본 설정
    ========================================================= */
 const W=1920,H=1080,TAU=Math.PI*2,PI=Math.PI;
-const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const cv=document.getElementById('cv');let ctx=cv.getContext('2d');
 const stage=document.getElementById('stage');
 const FONT_B='"Black Han Sans","Malgun Gothic",sans-serif';
 const FONT_J='"Jua","Malgun Gothic",sans-serif';
@@ -424,7 +424,7 @@ function drawFighter(f,o={}){
   const bob=standing?Math.sin(gt*5+f.side*2)*3:0;
   ctx.save();ctx.translate(x,y+bob);ctx.rotate(o.rot??f.rot);ctx.scale((o.face??f.face)*FS*f.sc*f.sx*k,FS*f.sc*f.sy*k);
   if(o.alpha!=null)ctx.globalAlpha=o.alpha;
-  if(f.flash>0)ctx.filter=`brightness(${1+f.flash*1.6})`;
+  if(f.flash>0)ctx.translate((rnd()-.5)*10*f.flash,0);
   let lf=f.legF,lb=f.legB,af=f.armF,ab=f.armB;
   if(f.run){const s=Math.sin(gt*24);lf=s*.9;lb=-s*.9;af=1.2-s*.8;ab=1.2+s*.8}
   if(f.climb){const s=Math.sin(gt*18);lf=.6+s*.5;lb=.6-s*.5}
@@ -750,7 +750,7 @@ async function finisher(a,d){
     faceTo(a,d);await runTo(a,a.face>0?XMIN-30:XMAX+30,1100,true);faceTo(a,d);ropeBulge[a.face>0?0:1]=1;
     say(a,pick(a.c.taunts),1);await wait(.4);
     const f=a.face,x0=a.x,tx=d.x-f*60;a.run=true;
-    await tween(Math.abs(tx-x0)/1900,p=>{a.x=lerp(x0,tx,p);a.rot=.9*f*Math.min(1,p*3);if(rnd()<.6)ghosts.push({x:a.x,y:a.y,rot:a.rot,face:a.face,t:0,f:a})},EZ.in);
+    await tween(Math.abs(tx-x0)/1900,p=>{a.x=lerp(x0,tx,p);a.rot=.9*f*Math.min(1,p*3);if(ghosts.length<10&&rnd()<.6)ghosts.push({x:a.x,y:a.y,rot:a.rot,face:a.face,t:0,f:a})},EZ.in);
     a.run=false;
     d.down=true;
   }
@@ -956,13 +956,19 @@ function drawPrizeSign(){
   ctx.strokeStyle='#555';ctx.lineWidth=4;ln(860,0,880,y-40);ln(1060,0,1040,y-40);
   const txt=prize||document.getElementById('prize')?.value.trim()||'술 한 병';
   ctx.font=`46px ${FONT_B}`;const w=Math.max(360,ctx.measureText(txt).width+120);
-  ctx.save();ctx.shadowColor='rgba(255,180,0,.7)';ctx.shadowBlur=30;
+  ctx.save();rr(960-w/2-8,y-54,w+16,112,24);ctx.fillStyle='rgba(255,180,0,.18)';ctx.fill();
   rr(960-w/2,y-46,w,96,18);ctx.fillStyle='#1b1207';ctx.fill();ctx.lineWidth=5;ctx.strokeStyle=GOLD;ctx.stroke();ctx.restore();
   ctx.textAlign='center';ctx.fillStyle='#ffdd88';ctx.font=`22px ${FONT_J}`;ctx.fillText('오늘의 상품',960,y-14);
   ctx.fillStyle='#fff';ctx.font=`46px ${FONT_B}`;ctx.fillText(txt,960,y+34);
 }
 function ropeColor(i){return['#ff3b3b','#ffffff','#3b8bff'][i]}
+let ringCache=null;
 function drawRingBack(){
+  if(!ringCache){const c=document.createElement('canvas');c.width=W;c.height=H;const o=ctx;ctx=c.getContext('2d');drawRingStatic();ctx=o;ringCache=c}
+  ctx.drawImage(ringCache,0,0);
+  drawRingLive();
+}
+function drawRingStatic(){
   // 뒷 기둥
   for(const x of[430,1490]){rr(x-11,450,22,260,6);fillStroke('#9aa3b2',4)}
   // 뒷 로프
@@ -980,6 +986,8 @@ function drawRingBack(){
   ctx.fillStyle=GOLD;ctx.fillRect(330,890,1260,8);
   ctx.fillStyle='#ffd34d';ctx.font=`60px ${FONT_B}`;ctx.textAlign='center';ctx.fillText('MT 챔피언십 레슬링',960,985);
   ctx.fillStyle='rgba(255,255,255,.5)';ctx.font=`30px ${FONT_J}`;ctx.fillText('★ 술 경매 결정전 ★',960,1027);
+}
+function drawRingLive(){
   // 옆 로프 (뒤→앞)
   for(let s=0;s<2;s++){const bx=s?1490:430,fx=s?1590:330,b=ropeBulge[s]*(s?1:-1)*38;
     for(let i=0;i<3;i++){const y1=640-i*70,y2=820-i*80;ctx.strokeStyle=OUT;ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(bx,y1);ctx.quadraticCurveTo((bx+fx)/2+b,(y1+y2)/2,fx,y2);ctx.stroke();
@@ -1008,7 +1016,7 @@ function drawEffects(dt){
     else if(p.type==='zz'){ctx.fillStyle='#fff';ctx.font=`${40+p.t*30}px ${FONT_B}`;ctx.textAlign='center';ctx.fillText('Z',p.x,p.y)}
     else{ctx.fillStyle=p.col;circ(p.x,p.y,p.r);ctx.fill()}
   }
-  ctx.globalAlpha=1;parts=parts.filter(p=>p.t<p.life&&p.y<H+200);
+  ctx.globalAlpha=1;parts=parts.filter(p=>p.t<p.life&&p.y<H+200);if(parts.length>220)parts.splice(0,parts.length-220);
   for(const s of slippers){ctx.save();ctx.translate(s.x,s.y);ctx.rotate(s.rot);drawSlipper();ctx.restore()}
 }
 function drawSlipper(){rr(-14,-30,28,60,13);fillStroke('#38bdf8',4);ctx.fillStyle='#0ea5e9';ctx.fillRect(-13,-12,26,9)}
@@ -1129,6 +1137,15 @@ function updateCam(dt){
   cam.punch*=Math.pow(.002,dt);
 }
 function applyCam(){const z=cam.z+cam.punch;const cx=clamp(cam.x,960/z,W-960/z),cy=clamp(cam.y,540/z,H-540/z);ctx.translate(960,540);ctx.scale(z,z);ctx.translate(-cx,-cy)}
+function drawGhost(g){
+  const f=g.f,s=FS*f.sc,a=.32*(1-g.t/.2);if(a<=0)return;
+  ctx.save();ctx.globalAlpha=a;ctx.translate(g.x,g.y);ctx.rotate(g.rot);ctx.scale(g.face,1);
+  ctx.fillStyle=f.side?'#7fb0ff':'#ff8080';
+  ctx.beginPath();ctx.ellipse(0,-50*s,46*s,64*s,0,0,TAU);ctx.fill();
+  ctx.beginPath();ctx.arc(12*s,-150*s,42*s,0,TAU);ctx.fill();
+  ctx.fillRect(-22*s,-6*s,44*s,70*s);
+  ctx.restore();
+}
 function drawSpots(){
   ctx.save();ctx.globalCompositeOperation='lighter';
   for(const f of[A,B]){
@@ -1190,7 +1207,7 @@ function frame(now){
   ropeBulge=ropeBulge.map(b=>{const v=b*Math.pow(.02,rdt);return v>.002?v:0});
   shake*=Math.pow(.004,rdt);whiteFlash=Math.max(0,whiteFlash-rdt*2.2);
   updateCam(rdt);
-  for(const f of[A,B]){if(!f)continue;if(phase==='fight'&&f.px!=null&&gdt>0&&Math.hypot(f.x-f.px,f.y-f.py)>9)ghosts.push({x:f.x,y:f.y,rot:f.rot,face:f.face,t:0,f});f.px=f.x;f.py=f.y}
+  for(const f of[A,B]){if(!f)continue;if(phase==='fight'&&f.px!=null&&gdt>0&&ghosts.length<10&&Math.hypot(f.x-f.px,f.y-f.py)>9)ghosts.push({x:f.x,y:f.y,rot:f.rot,face:f.face,t:0,f});f.px=f.x;f.py=f.y}
 
   ctx.save();
   if(shake>.5)ctx.translate(R(-shake,shake),R(-shake,shake));
@@ -1201,8 +1218,8 @@ function frame(now){
     if(A&&B&&phase!=='setup'){
       drawSpots();
       for(const f of[A,B])drawShadow(f);
-      for(const g of ghosts){g.t+=rdt;drawFighter(g.f,{x:g.x,y:g.y,rot:g.rot,face:g.face,alpha:.3*(1-g.t/.22),noBob:true})}
-      ghosts=ghosts.filter(g=>g.t<.22);
+      for(const g of ghosts){g.t+=rdt;drawGhost(g)}
+      ghosts=ghosts.filter(g=>g.t<.2);
       const order=[A,B].sort((p,q)=>(q.down?1:0)-(p.down?1:0));
       drawRef();for(const f of order)drawFighter(f);
     }else drawRef();
