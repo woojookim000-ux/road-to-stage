@@ -243,7 +243,7 @@ function cheer(k){hype=Math.min(1.4,hype+k)}
    ========================================================= */
 const CH={
   pres:{name:'회장 어수련',title:'동아리 최종 보스',skin:'#efc29b',singlet:'#7c3aed',boot:'#2e1065',logo:'회',
-    fin:'회장 직권 파일드라이버',ft:'pile',taunts:['회장 명령이다','다들 집합!','회의 시작한다','안건 통과!']},
+    fin:'사이타마 진심펀치',ft:'punch',taunts:['회장 명령이다','다들 집합!','회의 시작한다','안건 통과!']},
   vice:{name:'부회장 임미주',title:'회장님 오른팔',skin:'#e9b48a',singlet:'#17a34a',boot:'#0b4220',logo:'부',
     fin:'부회장 원샷 회오리 슬램',ft:'spin',taunts:['회장님 대신 왔다','원샷 가자','2인자는 강하다','짠!!']},
   cm:{name:'총무 정모강',title:'회비 미납자 사냥꾼',skin:'#f0c39a',singlet:'#1e3a8a',boot:'#0b1533',logo:'₩',
@@ -259,7 +259,7 @@ const CH={
   gtr:{name:'기타 이시온',title:'솔로 3분은 기본',skin:'#e6b087',singlet:'#0f766e',boot:'#042f2e',logo:'기',
     fin:'기타 솔로 바이시클킥',ft:'top',taunts:['솔로 들어간다','디스토션 ON','줄 끊겨도 OK','튜닝 완벽']},
   keys:{name:'키보드 양아영',title:'88건반 마스터',skin:'#f5cfa8',singlet:'#0ea5e9',boot:'#0c4a6e',logo:'키',
-    fin:'글리산도 회오리 슬램',ft:'spin',taunts:['도레미파솔라시도!','코드 바꾼다','건반 위의 폭군','신스 ON']},
+    fin:'쿠보야스 수련파워 3cm 뒷차기',ft:'backkick',taunts:['도레미파솔라시도!','코드 바꾼다','건반 위의 폭군','신스 ON']},
   sound:{name:'음향국장 최동규',title:'하울링 조종자',skin:'#d99d6c',singlet:'#f97316',boot:'#431407',logo:'음',
     fin:'볼륨 11 피드백 스피어',ft:'spear',taunts:['삐이이익—','마이크 체크','볼륨 업!','모니터 안 들려?']},
   promo:{name:'홍보국장 박근영',title:'인스타 팔로워 사냥꾼',skin:'#eeb98f',singlet:'#ca8a04',boot:'#422006',logo:'홍',
@@ -1017,6 +1017,21 @@ async function finisher(a,d){
     const x0=a.x,y0=a.y,f=a.face,tx=d.x;SFX.whoosh();
     await tween(1.0,p=>{a.x=lerp(x0,tx,p);a.y=lerp(y0,downY(a)-40,p)-Math.sin(p*PI)*300;a.rot=(PI/2+TAU)*f*p;a.armF=1.2},EZ.io);
     a.rot=PI/2*f;a.down=true;
+  }else if(c.ft==='punch'){
+    await approach(a,d,150);
+    say(a,'진심으로 간다',1.3);
+    await anim(a,{armF:-.9,armB:1.7,sx:.9},.5);
+    for(let k=0;k<3;k++){for(let i=0;i<10;i++){const an=rnd()*TAU;parts.push({x:a.x+Math.cos(an)*240,y:a.y-90+Math.sin(an)*240,vx:-Math.cos(an)*13,vy:-Math.sin(an)*13,g:0,life:.3,t:0,col:pick([GOLD,'#fff']),r:4,type:'spark',rot:0,vr:0})}
+      shake=4+k*3;cam.punch+=.03;await wait(.22)}
+    SFX.whoosh();
+    await anim(a,{armF:1.65,armB:.4,sx:1.12,x:a.x+a.face*70},.06,EZ.in);
+  }else if(c.ft==='backkick'){
+    await approach(a,d,64);
+    a.face*=-1;say(a,'3cm...',1.4);await wait(.45);
+    popText('↔ 3cm',(a.x+d.x)/2,a.y-40,'#fff',58,1.3,{rot:0,vy:0});await wait(.6);
+    for(let i=0;i<12;i++){const an=rnd()*TAU;parts.push({x:a.x+Math.cos(an)*200,y:a.y+Math.sin(an)*200,vx:-Math.cos(an)*12,vy:-Math.sin(an)*12,g:0,life:.28,t:0,col:'#7dd3fc',r:4,type:'spark',rot:0,vr:0})}
+    await wait(.25);
+    await anim(a,{legB:-1.75,rot:.28*a.face},.05,EZ.in);
   }else{ // spear
     faceTo(a,d);await runTo(a,a.face>0?XMIN-30:XMAX+30,1100,true);faceTo(a,d);ropeBulge[a.face>0?0:1]=1;
     say(a,pick(a.c.taunts),1);await wait(.4);
@@ -1026,11 +1041,16 @@ async function finisher(a,d){
     d.down=true;
   }
   const dmg=RI(22,28);
-  hit(a,d,dmg,pick(['콰콰쾅!!','KO각!!','쾅!!!']),{shake:40,col:GOLD,size:150});
+  hit(a,d,dmg,c.ft==='punch'?'진심!!!':c.ft==='backkick'?'3cm!!!':pick(['콰콰쾅!!','KO각!!','쾅!!!']),{shake:40,col:GOLD,size:150});
   slowT=.7;speedT=.9;cam.punch=.28;hitStop=.22;
   whiteFlash=.6;SFX.boom();
   burst(d.x,MAT-20,50,[GOLD,'#ff7a00','#fff'],16,{type:'star'});
-  if(c.ft==='spear'){await Promise.all([knockDown(d,f2(a)*200,.55,0,90),anim(a,{rot:0},.3)])}
+  if(c.ft==='punch'||c.ft==='backkick'){
+    const dir=Math.sign(d.x-a.x)||1;speedT=1.1;
+    await Promise.all([knockDown(d,dir*360,.8,1,190),wait(.35).then(()=>anim(a,{...POSE.idle,sx:1,rot:0},.3))]);
+    ropeBulge[dir>0?1:0]=1;SFX.boing();faceTo(a,d);
+  }
+  else if(c.ft==='spear'){await Promise.all([knockDown(d,f2(a)*200,.55,0,90),anim(a,{rot:0},.3)])}
   else if(c.ft==='pile'){await Promise.all([knockDown(d,a.face*60,.4,0,20),anim(a,{y:standY(a),...POSE.idle},.4)])}
   else if(c.ft==='spin'){d.rot=-PI/2*d.face;await pose(a,'idle',.3)}
   else{d.rot=-PI/2*d.face;d.down=true}
@@ -1350,8 +1370,9 @@ function drawBanner(){
   const b=banners[0];if(!b)return;const p=(gt-b.t0)/b.dur;if(p>1)return;
   const sc=p<.1?lerp(2.2,1,EZ.out(p/.1)):1+(p-.1)*.06;const a=p>.8?(1-p)/.2:1;
   ctx.save();ctx.globalAlpha=a;ctx.translate(960,b.big?470:410);ctx.rotate(-.04);ctx.scale(sc,sc);
-  const size=b.big?150:104;
-  ctx.font=`${size}px ${FONT_B}`;const tw=ctx.measureText(b.text).width;
+  let size=b.big?150:104;
+  ctx.font=`${size}px ${FONT_B}`;let tw=ctx.measureText(b.text).width;
+  if(tw>1550){size*=1550/tw;ctx.font=`${size}px ${FONT_B}`;tw=ctx.measureText(b.text).width}
   ctx.fillStyle='rgba(0,0,0,.55)';ctx.beginPath();ctx.moveTo(-tw/2-90,-size*.62);ctx.lineTo(tw/2+110,-size*.62);ctx.lineTo(tw/2+80,size*.62);ctx.lineTo(-tw/2-110,size*.62);ctx.fill();
   ctx.fillStyle=b.col;ctx.fillRect(-tw/2-110,size*.62-8,tw+220,8);
   const g=ctx.createLinearGradient(0,-size/2,0,size/2);g.addColorStop(0,'#fff');g.addColorStop(.55,b.col);g.addColorStop(1,shade(b.col.length===7?b.col:'#ffffff',-60));
@@ -1498,7 +1519,7 @@ function drawCutIn(dt){
   const tx=L?1270:650;
   outlinedText(f.team+' · '+f.c.name,tx,410,54,'#fff',OUT,10);
   ctx.save();ctx.translate(tx,560);ctx.rotate(-.05);const sc=1+Math.max(0,.3-T)*2;ctx.scale(sc,sc);
-  const fs=f.c.fin.length>9?104:128;
+  ctx.font=`128px ${FONT_B}`;const fs=Math.min(128,128*1120/ctx.measureText(f.c.fin).width);
   const tg=ctx.createLinearGradient(0,-60,0,60);tg.addColorStop(0,'#fff');tg.addColorStop(.5,GOLD);tg.addColorStop(1,'#ff7a00');
   outlinedText(f.c.fin,0,0,fs,tg,OUT,20);ctx.restore();
   outlinedText('결정기 발동!!',tx,690,60,'#fff',OUT,10);
