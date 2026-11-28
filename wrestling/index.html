@@ -1174,11 +1174,11 @@ async function startMatch(k1,k2){
   await fightLoop(id);
 }
 async function fightLoop(id){
-  let events=0;
+  let events=0;const evAt=[R(7,14)].concat(rnd()<.8?[R(21,30)]:[]);const evPool=EVENTS.slice();
   while(true){
     if(id!==runId)return;
     const el=gt-matchT0;
-    if(events<2&&el>6&&el<40&&rnd()<.1){events++;await pick(EVENTS)();await recover();await wait(.3);continue}
+    if(events<evAt.length&&el>=evAt[events]){events++;const ev=evPool.splice(Math.floor(rnd()*evPool.length),1)[0];await ev();await recover();await wait(.3);continue}
     const a=rnd()<.5?A:B,d=pair(a);
     if(el>=50)a.mom=100;
     faceTo(a,d);faceTo(d,a);
