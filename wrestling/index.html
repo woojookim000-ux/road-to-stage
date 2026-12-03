@@ -648,6 +648,9 @@ function drawFighter(f,o={}){
   if(f.old){ctx.save();ctx.translate(10,-150);ctx.fillStyle='#f5f5f4';ctx.strokeStyle=OUT;ctx.lineWidth=4;
     ctx.beginPath();ctx.moveTo(-22,12);ctx.quadraticCurveTo(-28,62,6,78);ctx.quadraticCurveTo(38,62,36,12);ctx.quadraticCurveTo(8,30,-22,12);ctx.fill();ctx.stroke();
     rr(-24,-18,24,9,4);ctx.fill();ctx.stroke();rr(8,-18,24,9,4);ctx.fill();ctx.stroke();ctx.restore()}
+  if(f.eyes){ctx.save();ctx.translate(10,-150);ctx.globalCompositeOperation='lighter';
+    for(const ex of[-11,19]){const g=ctx.createRadialGradient(ex,4,1,ex,4,26);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.4,'rgba(255,220,60,.9)');g.addColorStop(1,'rgba(255,200,0,0)');ctx.fillStyle=g;circ(ex,4,26);ctx.fill()}
+    ctx.strokeStyle='rgba(255,230,120,.8)';ctx.lineWidth=4;ln(19,4,70,-4+Math.sin(gt*30)*3);ctx.restore()}
   if(f.locked){ctx.save();ctx.translate(10,-150);ctx.strokeStyle='#111';ctx.lineWidth=6;ctx.fillStyle='rgba(20,20,20,.9)';
     circ(-8,2,18);ctx.fill();ctx.stroke();circ(26,2,18);ctx.fill();ctx.stroke();ln(10,2,8,2);
     ctx.strokeStyle='#d1d5db';ctx.lineWidth=5;ln(-8,20,9,40);ln(26,20,9,40);
@@ -760,7 +763,7 @@ async function getUp(f){
   if(!f.down)return;
   await wait(R(.2,.6));
   await anim(f,{rot:0,y:standY(f),...POSE.idle},.4,EZ.out);
-  f.down=false;f.rot=0;f.sx=1;f.sy=1;f.locked=false;f.old=false;
+  f.down=false;f.rot=0;f.sx=1;f.sy=1;f.locked=false;f.old=false;f.eyes=false;
 }
 async function recover(){await Promise.all([getUp(A),getUp(B)]);faceTo(A,B);faceTo(B,A);
   if(Math.abs(A.x-B.x)<200){const m=(A.x+B.x)/2;await Promise.all([anim(A,{x:clampX(m-110*A.face)},.25),anim(B,{x:clampX(m-110*B.face)},.25)])}
@@ -1127,18 +1130,29 @@ async function finisher(a,d){
     d.rot=0;a.front=false;
     endK='place';
   }else if(c.ft==='billiard'){
-    faceTo(a,d);await runTo(a,d.x-a.face*400,800);faceTo(a,d);
-    a.old=true;say(a,'인생 최후의...',1.7);
+    faceTo(a,d);await runTo(a,d.x-a.face*380,800);faceTo(a,d);
+    burst(a.x,a.y-120,22,['#e5e7eb','#fff'],6,{type:'cloud',g:-.03,life:.9,r:[18,32]});SFX.pop();
+    a.old=true;say(a,'인생 최후의...',1.6);
+    camFocus={x:a.x+a.face*130,y:640,z:1.38};
     await anim(a,{rot:.42*a.face,y:standY(a)+16},.5);
     a.prop='cue';a.armF=1.45;a.armB=1.35;
-    const ball={type:'cueball',x:a.x+a.face*235,y:MAT-17,r:17};const aim={type:'aim',x0:ball.x,x1:d.x,y:MAT-17};orbs.push(aim,ball);
-    await tween(1.4,p=>{a.armF=1.45+Math.sin(p*70)*.05;a.x+=Math.sin(p*110)*.7},EZ.lin);
-    say(a,'끌어치기!!',1.1);orbs=orbs.filter(q=>q!==aim);
-    await anim(a,{armF:1.2},.2);await anim(a,{armF:1.62},.05,EZ.in);SFX.slap();
-    const bx0=ball.x,tx=d.x-a.face*25;
-    await tween(.32,p=>{ball.x=lerp(bx0,tx,p)},EZ.lin);
-    const back=a.x+a.face*120;
-    wait(.15).then(()=>tween(.7,p=>{ball.x=lerp(tx,back,p)},EZ.out)).then(()=>{popText('끌어치기 성공',back,MAT-80,'#fff',54);return wait(.8)}).then(()=>{orbs=orbs.filter(q=>q!==ball)});
+    const f=a.face,ball={type:'cueball',x:a.x+f*235,y:MAT-17,r:17,spin:0,fire:0};
+    const backX=f>0?XMIN-55:XMAX+55;
+    const aim={type:'aim',pts:[ball.x,backX,d.x],y:MAT-17};orbs.push(aim,ball);
+    await tween(1.2,p=>{a.armF=1.45+Math.sin(p*70)*.05*(1-p*.6)},EZ.lin);
+    a.eyes=true;whiteFlash=.35;speedT=.7;SFX.boom();cheer(.8);say(a,'끌어치기...!!',1.2);
+    for(let i=0;i<22;i++){const an=rnd()*TAU;parts.push({x:a.x+Math.cos(an)*170,y:a.y-70+Math.sin(an)*170,vx:-Math.cos(an)*11,vy:-Math.sin(an)*11,g:0,life:.3,t:0,col:pick([GOLD,'#fff']),r:4,type:'spark',rot:0,vr:0})}
+    await wait(.55);orbs=orbs.filter(q=>q!==aim);
+    await anim(a,{armF:1.12},.25);await anim(a,{armF:1.66},.05,EZ.in);SFX.slap();SFX.whoosh();shake=10;
+    ball.fire=1;camFocus={x:ball.x,y:660,z:1.2};
+    const x0=ball.x;
+    await tween(Math.abs(backX-x0)/1800,p=>{ball.x=lerp(x0,backX,p);ball.spin+=.6;camFocus.x=ball.x},EZ.lin);
+    ropeBulge[f>0?0:1]=1;SFX.boing();shake=8;popText('쿠션!',backX,MAT-150,'#fde047',76);
+    const tx=d.x-f*25;
+    await tween(Math.abs(tx-backX)/2700,p=>{ball.x=lerp(backX,tx,p);ball.spin+=.9;camFocus.x=ball.x},EZ.in);
+    camFocus=null;
+    wait(.25).then(()=>{popText('역회전!',tx,MAT-130,'#7dd3fc',70);return tween(.9,p=>{ball.x=lerp(tx,a.x+f*70,p);ball.spin-=.5;ball.fire=1-p},EZ.out)})
+      .then(()=>{orbs=orbs.filter(q=>q!==ball);burst(a.x,a.y-120,16,['#e5e7eb','#fff'],5,{type:'cloud',g:-.03,life:.8,r:[14,26]});say(a,'아직 안 죽었다',1.5)});
     endK='far';
   }else if(c.ft==='tomb'){
     await approach(a,d,62);d.down=true;
@@ -1182,7 +1196,7 @@ async function finisher(a,d){
   slowT=.7;speedT=.9;cam.punch=.28;hitStop=.22;
   whiteFlash=.6;SFX.boom();
   burst(d.x,MAT-20,50,[GOLD,'#ff7a00','#fff'],16,{type:'star'});
-  const restA=()=>{a.prop=null;a.old=false;a.down=false;return anim(a,{...POSE.idle,sx:1,rot:0,y:standY(a)},.3)};
+  const restA=()=>{a.prop=null;a.old=false;a.eyes=false;a.down=false;return anim(a,{...POSE.idle,sx:1,rot:0,y:standY(a)},.3)};
   if(endK==='far'){
     const dir=Math.sign(d.x-a.x)||a.face;speedT=1.1;
     await Promise.all([knockDown(d,dir*360,.8,1,190),wait(.35).then(restA)]);
@@ -1634,8 +1648,15 @@ function drawOrbs(dt){
       ctx.fillStyle='#fff';ctx.fillRect(x0,o.y-h*.18,x1-x0,h*.36);
       ctx.fillStyle='rgba(255,240,150,.8)';circ(o.x0,o.y,h*1.1);ctx.fill();
     }else if(o.type==='cueball'){
+      if(o.fire>0&&dt>0)for(let i=0;i<2;i++)parts.push({x:o.x+R(-6,6),y:o.y+R(-6,6),vx:R(-1,1),vy:R(-2.5,-.5),g:-.03,life:.4,t:0,col:pick(['#fb923c','#fde047','#ef4444']),r:R(9,16)*o.fire,type:'dust',rot:0,vr:0});
       ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(o.x,MAT+2,o.r,5,0,0,TAU);ctx.fill();
+      if(o.fire>0){ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=`rgba(255,160,40,${.45*o.fire})`;circ(o.x,o.y,o.r*2);ctx.fill();ctx.restore()}
       circ(o.x,o.y,o.r);fillStroke('#fff',4);ctx.fillStyle='rgba(0,0,0,.15)';circ(o.x+5,o.y+5,o.r*.6);ctx.fill();
+      ctx.fillStyle='#ef4444';circ(o.x+Math.cos(o.spin||0)*o.r*.55,o.y+Math.sin(o.spin||0)*o.r*.55,4.5);ctx.fill();
+    }else if(o.type==='aim'&&o.pts){
+      const[p0,p1,p2]=o.pts;ctx.setLineDash([14,12]);ctx.lineDashOffset=-gt*60;ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=4;
+      ctx.beginPath();ctx.moveTo(p0,o.y);ctx.quadraticCurveTo((p0+p1)/2,o.y-90,p1,o.y);ctx.quadraticCurveTo((p1+p2)/2,o.y-45,p2,o.y);ctx.stroke();ctx.setLineDash([]);
+      ctx.strokeStyle=GOLD;ctx.lineWidth=4;circ(p1,o.y,14);ctx.stroke();circ(p2,o.y-60,22);ctx.stroke();ln(p2-30,o.y-60,p2+30,o.y-60);ln(p2,o.y-90,p2,o.y-30);
     }else if(o.type==='aim'){
       ctx.setLineDash([14,12]);ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=4;ln(o.x0,o.y,o.x1,o.y);ctx.setLineDash([]);
     }else if(o.type==='tomb'){
