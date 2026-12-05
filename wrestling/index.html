@@ -271,6 +271,8 @@ const CH={
     fin:'툼스톤 파일드라이버',ft:'tomb',taunts:['삐이이익—','마이크 체크','볼륨 업!','모니터 안 들려?']},
   promo:{name:'홍보국장 박근영',title:'인스타 팔로워 사냥꾼',skin:'#eeb98f',singlet:'#ca8a04',boot:'#422006',logo:'홍',
     fin:'가위바위권',ft:'janken',taunts:['이거 찍는다','좋아요 눌러!','홍보 포스터 각','지금 라이브 중']},
+  prince:{name:'베이스 왕자 금재상',title:'저음의 왕위 계승자',skin:'#f3cba5',singlet:'#1e40af',boot:'#a16207',logo:'왕',
+    fin:'이승훈 설거지 시키기',ft:'dish',taunts:['짐이 왔노라','베이스는 왕의 악기','무릎 꿇어라','왕자의 그루브']},
 };
 const CH_KEYS=Object.keys(CH);
 /* 캐릭터별 기술 이름 (화면 표시용, 승패와 무관) */
@@ -285,6 +287,7 @@ const MV={
   gtr:{slap:'피킹 싸대기',slap3:'속주 왕복 싸대기',drop:'디스토션 드롭킥',cl:'파워코드 클로스라인',sup:'초킹 수플렉스',slam:'이펙터 바디슬램',top:'앰프 위 엘보 드롭',chair:'기타 스탠드 공격',head:'헤드뱅잉 박치기',hip:'와우페달 엉덩이 프레스',lock:'줄 감기 헤드락',tickle:'트레몰로 간지럼',taunt:'기타 솔로'},
   keys:{slap:'건반 싸대기',slap3:'트릴 왕복 싸대기',drop:'서스테인 드롭킥',cl:'옥타브 클로스라인',sup:'전조 수플렉스',slam:'코드 바디슬램',top:'건반 위 엘보 드롭',chair:'피아노 의자 공격',head:'스타카토 박치기',hip:'페달 엉덩이 프레스',lock:'화음 헤드락',tickle:'도레미 간지럼',taunt:'신스 솔로'},
   sound:{slap:'페이더 싸대기',slap3:'EQ 왕복 싸대기',drop:'서브우퍼 드롭킥',cl:'케이블 클로스라인',sup:'믹서 수플렉스',slam:'스피커 바디슬램',top:'콘솔 위 엘보 드롭',chair:'음향 부스 의자 공격',head:'하울링 박치기',hip:'저음 부스트 엉덩이 프레스',lock:'케이블 꼬기 헤드락',tickle:'리버브 간지럼',taunt:'마이크 체크'},
+  prince:{slap:'왕실 싸대기',slap3:'왕족 왕복 싸대기',drop:'왕위 계승 드롭킥',cl:'왕명 클로스라인',sup:'대관식 수플렉스',slam:'왕좌 바디슬램',top:'성벽 위 엘보 드롭',chair:'옥좌 공격',head:'왕관 박치기',hip:'왕실 엉덩이 프레스',lock:'왕의 품격 헤드락',tickle:'귀족 간지럼',taunt:'왕자의 손인사'},
   promo:{slap:'좋아요 싸대기',slap3:'스토리 왕복 싸대기',drop:'인스타 드롭킥',cl:'해시태그 클로스라인',sup:'릴스 수플렉스',slam:'포스터 바디슬램',top:'라이브 엘보 드롭',chair:'셀카봉 공격',head:'알고리즘 박치기',hip:'바이럴 엉덩이 프레스',lock:'팔로우 헤드락',tickle:'댓글 간지럼',taunt:'셀카 타임'},
 };
 /* 기술 이름 추가분: 새 기술 + 같은 기술의 다른 이름(랜덤) + 대사 */
@@ -310,6 +313,8 @@ Object.assign(MV.sound,{corner:'페이더 10연타',whip:'모니터 던지기',s
 MV.sound.slap=[MV.sound.slap,'노이즈 싸대기'];MV.sound.drop=[MV.sound.drop,'딜레이 드롭킥'];MV.sound.cl=[MV.sound.cl,'팬텀 전원 클로스라인'];MV.sound.sup=[MV.sound.sup,'컴프레서 수플렉스'];CH.sound.taunts.push('원 투 원 투','라인 다시 꽂아');
 Object.assign(MV.promo,{corner:'좋아요 10연타',whip:'리그램 던지기',spin:'필터 돌려차기',splash:'피드 보디프레스',swing:'알고리즘 자이언트 스윙'});
 MV.promo.slap=[MV.promo.slap,'태그 싸대기'];MV.promo.drop=[MV.promo.drop,'공유하기 드롭킥'];MV.promo.cl=[MV.promo.cl,'스토리 클로스라인'];MV.promo.sup=[MV.promo.sup,'하이라이트 수플렉스'];CH.promo.taunts.push('이거 릴스각','팔로우 부탁');
+Object.assign(MV.prince,{corner:'왕실 10연타',whip:'궁전 밖으로 던지기',spin:'망토 돌려차기',splash:'왕좌 보디프레스',swing:'왕국 순회 자이언트 스윙'});
+MV.prince.slap=[MV.prince.slap,'흰 장갑 싸대기'];MV.prince.drop=[MV.prince.drop,'로열 드롭킥'];MV.prince.cl=[MV.prince.cl,'5현 베이스 클로스라인'];MV.prince.sup=[MV.prince.sup,'왕실 의전 수플렉스'];CH.prince.taunts.push('평민들이여','저음으로 다스린다');
 function mn(a,k,def){const v=MV[a.ck]&&MV[a.ck][k];return Array.isArray(v)?pick(v):(v||def)}
 
 
@@ -372,6 +377,7 @@ function drawProp(p){
   if(p==='key'){ctx.strokeStyle=OUT;ctx.lineWidth=4;circ(0,-34,13);fillStroke('#facc15',4);ctx.fillStyle=OUT;circ(0,-34,5);ctx.fill();rr(-4,-22,8,40,2);fillStroke('#facc15',3);rr(4,4,10,6,1);fillStroke('#facc15',2);rr(4,12,7,5,1);fillStroke('#facc15',2);return}
   if(p==='cue'){ctx.lineCap='round';ctx.strokeStyle=OUT;ctx.lineWidth=11;ln(0,-70,0,120);ctx.strokeStyle='#b45309';ctx.lineWidth=7;ln(0,-70,0,120);
     ctx.strokeStyle='#fef3c7';ctx.lineWidth=5;ln(0,90,0,115);ctx.strokeStyle='#38bdf8';ctx.lineWidth=6;ln(0,115,0,122);return}
+  if(p==='glove'){rr(-15,-8,30,34,11);fillStroke('#facc15',4);rr(-17,-14,34,10,4);fillStroke('#fde047',4);return}
   if(p==='cane'){ctx.lineCap='round';for(const[w,c]of[[13,OUT],[7,'#92400e']]){ctx.strokeStyle=c;ctx.lineWidth=w;ln(0,-6,0,92);ctx.beginPath();ctx.arc(-12,-6,12,0,PI,true);ctx.stroke()}return}
   if(p==='fork'){ctx.strokeStyle='#cbd5e1';ctx.lineWidth=5;ctx.lineCap='round';ln(0,0,0,-30);ln(-8,-30,-8,-62);ln(8,-30,8,-62);ln(-8,-30,8,-30);return}
   if(p==='lock'){ctx.save();ctx.translate(0,-30);ctx.strokeStyle='#a16207';ctx.lineWidth=9;ctx.beginPath();ctx.arc(0,-6,18,PI,0);ctx.stroke();rr(-26,-8,52,42,8);fillStroke('#facc15',5);ctx.fillStyle='#111';circ(0,10,5);ctx.fill();ctx.restore();return}
@@ -520,6 +526,17 @@ const HEAD={
     ctx.fillStyle='#e11d48';circ(0,-40,7);ctx.fill();ctx.fillStyle='#3b82f6';circ(-20,-36,5);ctx.fill();circ(20,-36,5);ctx.fill();
     ctx.fillStyle='#fff7c2';circ(-38,-74,5);ctx.fill();circ(0,-86,5);ctx.fill();circ(38,-74,5);ctx.fill();
     face(f,2,6,.95);
+    ctx.restore();
+  },
+  prince(f,c){
+    ctx.save();ctx.translate(10,-150);
+    circ(0,0,40);fillStroke(c.skin,6);
+    ctx.fillStyle='#fcd34d';ctx.strokeStyle=OUT;ctx.lineWidth=5;
+    ctx.beginPath();ctx.moveTo(-44,6);ctx.arc(0,-2,44,PI*.97,PI*2.03);ctx.quadraticCurveTo(34,-4,26,-14);ctx.quadraticCurveTo(14,-8,6,-22);ctx.quadraticCurveTo(-4,-2,-22,-6);ctx.quadraticCurveTo(-34,-2,-44,6);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.strokeStyle='#fff7c2';ctx.lineWidth=4;ctx.beginPath();ctx.arc(-4,-6,28,PI*1.15,PI*1.55);ctx.stroke();
+    ctx.save();ctx.translate(18,-42);ctx.rotate(.32);ctx.beginPath();ctx.moveTo(-16,0);ctx.lineTo(-19,-22);ctx.lineTo(-8,-10);ctx.lineTo(0,-27);ctx.lineTo(8,-10);ctx.lineTo(19,-22);ctx.lineTo(16,0);ctx.closePath();fillStroke('#ffd23f',4);ctx.fillStyle='#ef4444';circ(0,-8,4);ctx.fill();ctx.restore();
+    face(f,2,8,.95);
+    ctx.fillStyle='#fff';const tw=(gt*1.6)%1;ctx.globalAlpha=1-tw;star(-52,-26-tw*12,10,gt*3);ctx.globalAlpha=1-((tw+.5)%1);star(54,4-((tw+.5)%1)*12,8,-gt*3);ctx.globalAlpha=1;
     ctx.restore();
   },
   vice(f,c){HEAD.soju(f,c)},
@@ -712,7 +729,7 @@ function drawRef(){
    ========================================================= */
 let extras=[],darkOn=false,chicken=null,flashDir=1,orbs=[],dimA=0,dimT=0,screenFx=[];
 let rays=null,focusL=null,impF=null,tiltT=0,camR=0;
-const SHATTER=new Set(['janken','billiard','tomb','buri','drumtune','rasengan','beam']);
+const SHATTER=new Set(['dish','janken','billiard','tomb','buri','drumtune','rasengan','beam']);
 let parts=[],texts=[],banners=[],shake=0,whiteFlash=0,countDisp=null,ghosts=[],ropeBulge=[0,0],slippers=[];
 function burst(x,y,n,col,spd=8,opt={}){for(let i=0;i<n;i++){const a=rnd()*TAU,v=R(spd*.3,spd);
   parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(opt.up||0),g:opt.g??.35,life:opt.life??R(.4,.8),t:0,col:pick([].concat(col)),r:R(opt.r?.[0]??4,opt.r?.[1]??9),type:opt.type||'dot',rot:rnd()*TAU,vr:R(-.3,.3)})}}
@@ -1102,7 +1119,7 @@ async function finisher(a,d){
     a.aura={col:'255,214,60'};setRays(a.x,a.y-60,'255,200,60');tiltT=.04*a.face;
     await chargeUp(a,{col:[GOLD,'#fff59d','#fff'],dur:1.3,z:1.5,each:()=>{if(rnd()<.45)zap();if(rnd()<.07)SFX.zap()}});
     a.eyes=true;dimT=.85;SFX.zap();await wait(.25);
-    const f=a.face,x0=a.x,tx=clamp(d.x+f*240,XMIN-60,XMAX+60);flashDir=f;rays.on=false;focus(d.x,d.y-70,.9);tiltT=-.05*f;
+    const f=a.face,x0=a.x,tx=clamp(d.x+f*240,XMIN-60,XMAX+60);flashDir=f;if(rays)rays.on=false;focus(d.x,d.y-70,.9);tiltT=-.05*f;
     parts.push({x:x0,y:a.y-50,x1:tx,vx:0,vy:0,g:0,life:1,t:0,col:GOLD,r:1,type:'bolt',rot:0,vr:0});
     for(let i=1;i<6;i++)ghosts.push({x:lerp(x0,tx,i/6),y:a.y,rot:a.rot,face:a.face,t:0,f:a});
     SFX.whoosh();SFX.boom();whiteFlash=.85;sfxS('slash',{ang:-.12*f,life:.9});
@@ -1125,7 +1142,7 @@ async function finisher(a,d){
       if(rnd()<.8){const an=rnd()*TAU;parts.push({x:o.x+Math.cos(an)*o.r*2.4,y:o.y+Math.sin(an)*o.r*2.4,vx:-Math.cos(an+.7)*11,vy:-Math.sin(an+.7)*11,g:0,life:.3,t:0,col:pick(['#bae6fd','#fff']),r:3,type:'spark',rot:0,vr:0})}}});
     burst(cl.x,cl.y-100,22,['#fff'],6,{type:'cloud',g:-.03,life:.6,r:[14,26]});extras=extras.filter(e=>e!==cl);SFX.pop();
     a.eyes=true;
-    await antic(a,{dur:.2,sy:.78,sx:1.22});a.sx=1.28;a.sy=.88;a.y=standY(a)-80*FS*a.sc*(a.sy-1);rays.on=false;focus(d.x,d.y-80,.7);tiltT=-.05*a.face;
+    await antic(a,{dur:.2,sy:.78,sx:1.22});a.sx=1.28;a.sy=.88;a.y=standY(a)-80*FS*a.sc*(a.sy-1);if(rays)rays.on=false;focus(d.x,d.y-80,.7);tiltT=-.05*a.face;
     const x0=a.x,tx=d.x-a.face*90;a.run=true;camFocus={x:d.x,y:620,z:1.3};
     await tween(Math.abs(tx-x0)/1900,p=>{a.x=lerp(x0,tx,p);place();if(rnd()<.7)burst(a.x,MAT-4,1,['#cfd6e4'],4,{type:'dust',g:-.06,life:.5})},EZ.in);a.run=false;
     a.sx=1;a.sy=1;a.y=standY(a);impactFrame(o.x,o.y);
@@ -1198,7 +1215,7 @@ async function finisher(a,d){
     a.aura={col:'253,224,71'};setRays(a.x,a.y-80,'253,224,71');tiltT=.04*a.face;
     await chargeUp(a,{col:[GOLD,'#fff','#fde047'],dur:1.1,z:1.4,each:p=>{core.r=4+p*44;[core.x,core.y]=handPos(a);core.x+=a.face*22}});
     say(a,'빔!!!',1.5);orbs=orbs.filter(q=>q!==core);a.eyes=true;
-    const[hx,hy]=handPos(a);const endX=a.face>0?W+500:-500;const beam={type:'beam',x0:hx,y:hy,x1:hx,w:0};orbs.push(beam);SFX.boom();whiteFlash=.55;speedT=1.5;dimT=.85;impactFrame(hx,hy,{life:.18});rays.on=false;tiltT=-.04*a.face;
+    const[hx,hy]=handPos(a);const endX=a.face>0?W+500:-500;const beam={type:'beam',x0:hx,y:hy,x1:hx,w:0};orbs.push(beam);SFX.boom();whiteFlash=.55;speedT=1.5;dimT=.85;impactFrame(hx,hy,{life:.18});if(rays)rays.on=false;tiltT=-.04*a.face;
     camFocus={x:(a.x+d.x)/2,y:600,z:1.1};
     sfxS('bigtext',{text:'액션빔!!!',col:'#fde047',size:220,life:1.7});
     await tween(.2,p=>{beam.x1=lerp(hx,endX,p);beam.w=95*p},EZ.out);
@@ -1273,6 +1290,49 @@ async function finisher(a,d){
     epi=async()=>{burst(a.x,a.y-120,20,['#e5e7eb','#fff'],5,{type:'cloud',g:-.03,life:.8,r:[14,26]});a.old=true;
       const[hx,hy]=headPos(a);parts.push({x:hx,y:hy-20,vx:0,vy:-2.2,g:0,life:1.3,t:0,col:'#fff',r:1,type:'soul',rot:0,vr:0});
       say(a,'(영혼 이탈)',1);await wait(.9);popText('후읍!',hx,hy-90,'#fff',70);SFX.pop();say(a,'...아직 안 죽었다',1.6);await wait(.3);a.old=false};
+  }else if(c.ft==='dish'){
+    const self=d.ck==='scribe';
+    faceTo(a,d);await runTo(a,d.x-a.face*580,950);faceTo(a,d);
+    const f=a.face;
+    await anim(a,{armF:2.2,armB:.5},.2);say(a,'승훈아~',1.1);popText('딱!',a.x+f*70,a.y-220,'#fff',70);SFX.slap();await wait(.6);
+    a.aura={col:'253,224,71',s:.9};setRays(a.x,a.y-80,'253,224,71');dimT=.75;tiltT=.035*f;
+    const sink={type:'sink',x:a.x+f*340,n:0,tilt:0,wob:0,water:false};
+    burst(sink.x,MAT-80,24,['#fff','#e5e7eb'],7,{type:'cloud',g:-.03,life:.8,r:[16,30]});SFX.pop();orbs.push(sink);
+    let w;
+    if(self){w=d;say(a,'설거지.',1.4);await wait(.35);
+      d.face=-f;d.run=true;await anim(d,{x:sink.x+f*95},.35,EZ.lin);d.run=false;d.face=-f;say(d,'...저요?',1.2);await wait(.6)}
+    else{w=mkF(a.side,'','scribe');w.x=f>0?-160:W+160;w.face=f;extras.push(w);
+      say(a,'설거지.',1.4);banner('서기 이승훈 소환','#facc15',{dur:1.4,sub:'왕자의 명령'});
+      await runTo(w,sink.x-f*120,1300,true);w.face=f;say(w,'또 저예요?!',1.2);await wait(.5)}
+    w.prop='glove';sink.water=true;SFX.pop();
+    sfxS('bigtext',{text:'설거지 타임',col:'#7dd3fc',size:190,life:1.3});
+    await anim(a,{armF:1.9,armB:1.9,rot:-.05*f},.25);say(a,'더 빨리.',1.2);
+    const meter={type:'meter',t:0,life:99,label:'설거지 진행률',v:0,txt:'0/30장'};screenFx.push(meter);
+    camFocus={x:sink.x,y:560,z:1.3};
+    const lines=['왜 맨날 나야...','손 다 불었어요!!','고무장갑 구멍 났어요','이거 회의록에 남깁니다'];
+    for(let i=0;i<30;i++){
+      w.armF=i%2?2.2:1.1;w.armB=i%2?1.0:2.0;w.hurtT=gt+.2;sink.n=i+1;meter.v=(i+1)/30;meter.txt=(i+1)+'/30장';
+      if(i%2===0)parts.push({x:sink.x+R(-80,80),y:MAT-130,vx:R(-1,1),vy:R(-3,-1),g:-.03,life:1,t:0,col:'#bae6fd',r:R(6,14),type:'bubble',rot:0,vr:0});
+      if(i%3===0)SFX.pop();else if(i%3===1)tn(1200+i*20,.04,'sine',.05);
+      if(i%8===3)say(w,lines[(i/8)|0],1);
+      if(i===16){say(a,'음~ 우아하군',1);a.armF=2.6}
+      shake=1+i*.08;await wait(.06);
+    }
+    meter.life=meter.t+.8;sink.water=false;w.armF=1.1;w.armB=.85;
+    say(w,'다 했습니다...',1);await wait(.4);
+    sink.wob=.6;say(a,'음... 너무 높군',1.2);SFX.rumble(1);camFocus={x:sink.x+f*80,y:440,z:1.15};
+    await tween(.7,p=>{sink.tilt=Math.sin(p*PI*4)*.07*p},EZ.lin);
+    await anim(a,{armF:1.7},.1);popText('톡',a.x+f*80,a.y-150,'#fff',60);SFX.slap();
+    focus(d.x,d.y-90,.7);tiltT=-.05*f;if(rays)rays.on=false;
+    await tween(.4,p=>{sink.tilt=f*EZ.in(p)*1.25},EZ.lin);
+    sink.gone=true;const[hx,hy]=headPos(d);impactFrame(hx,hy);
+    for(let i=0;i<34;i++)parts.push({x:hx+R(-60,60),y:hy+R(-60,30),vx:R(-12,12),vy:R(-15,-3),g:.6,life:R(.8,1.3),t:0,col:'#fff',r:R(18,34),type:'plate',rot:rnd()*TAU,vr:R(-.4,.4)});
+    sfxS('bigtext',{text:'설거지 완료!',col:'#7dd3fc',size:170,life:1.5,y:830});SFX.metal();SFX.boom();
+    d.prop=null;endK='place';
+    epi=async()=>{sink.life=sink.t+.6;
+      if(self){await wait(.3);say(a,'내일도 부탁해',1.5)}
+      else{say(w,'...이것도 제가 치워요?',1.3);await wait(1);say(a,'당연하지',1.2);await wait(.5);
+        burst(w.x,w.y-100,22,['#fff','#e5e7eb'],6,{type:'cloud',g:-.03,life:.7,r:[14,26]});SFX.pop();extras=extras.filter(e=>e!==w)}};
   }else if(c.ft==='tomb'){
     dimT=.85;SFX.thunder();orbs.push({type:'strike',x:a.x+R(-200,200),t:0,life:.4});whiteFlash=.6;
     await approach(a,d,62);d.down=true;a.eyes=true;a.aura={col:'167,139,250'};setRays(a.x,a.y-80,'139,92,246');tiltT=.04*a.face;
@@ -1350,7 +1410,7 @@ async function finisher(a,d){
   return{downed:d,fin:true};
 }
 const f2=a=>a.face;
-const FINWORD={flash:'촤악!!',backspin:'백스핀!!!',rasengan:'콰과광!!',lock:'철컥!!!',acro:'뻥!!',buri:'쿵!!!',beam:'콰아앙!!',janken:'쾅!!!',choke:'꽉!!!',billiard:'쿠콰콰쾅!!!',tomb:'쿠웅!!',drumtune:'귀 터짐!!!'};
+const FINWORD={flash:'촤악!!',backspin:'백스핀!!!',rasengan:'콰과광!!',lock:'철컥!!!',acro:'뻥!!',buri:'쿵!!!',beam:'콰아앙!!',janken:'쾅!!!',choke:'꽉!!!',billiard:'쿠콰콰쾅!!!',tomb:'쿠웅!!',drumtune:'귀 터짐!!!',dish:'와장창!!!'};
 
 /* ---------- 병맛 이벤트 (양쪽에 똑같이 공평) ---------- */
 const EVENTS=[
@@ -1646,6 +1706,8 @@ function drawEffects(dt){
     else if(p.type==='note'){ctx.fillStyle=p.col;ctx.font=`${36+p.r}px ${FONT_J}`;ctx.textAlign='center';ctx.fillText(p.r>6?'♫':'♪',p.x,p.y)}
     else if(p.type==='key'){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);drawProp('key');ctx.restore()}
     else if(p.type==='rock'){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.col;ctx.beginPath();ctx.moveTo(-p.r,0);ctx.lineTo(-p.r*.4,-p.r*.8);ctx.lineTo(p.r*.7,-p.r*.6);ctx.lineTo(p.r,p.r*.3);ctx.lineTo(0,p.r*.8);ctx.closePath();ctx.fill();ctx.strokeStyle=OUT;ctx.lineWidth=3;ctx.stroke();ctx.restore()}
+    else if(p.type==='plate'){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.beginPath();ctx.ellipse(0,0,p.r,p.r*.32,0,0,TAU);fillStroke('#f8fafc',3);ctx.strokeStyle='#93c5fd';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,0,p.r*.6,p.r*.18,0,0,TAU);ctx.stroke();ctx.restore()}
+    else if(p.type==='bubble'){ctx.strokeStyle='rgba(186,230,253,.9)';ctx.lineWidth=3;circ(p.x,p.y,p.r);ctx.stroke();ctx.fillStyle='rgba(255,255,255,.7)';circ(p.x-p.r*.35,p.y-p.r*.35,p.r*.25);ctx.fill()}
     else if(p.type==='zz'){ctx.fillStyle='#fff';ctx.font=`${40+p.t*30}px ${FONT_B}`;ctx.textAlign='center';ctx.fillText('Z',p.x,p.y)}
     else{ctx.fillStyle=p.col;circ(p.x,p.y,p.r);ctx.fill()}
   }
@@ -1838,6 +1900,15 @@ function drawOrbs2(o,dt){
     for(let i=0;i<4;i++){circ(o.r*.55,-o.r*.45+i*o.r*.3,o.r*.17);ctx.fill();ctx.stroke()}}
   else if(o.type==='strike'){const q=o.t/(o.life||.4);ctx.save();ctx.globalCompositeOperation='lighter';
     for(const[w,c]of[[34*(1-q)+4,'rgba(196,181,253,.55)'],[12*(1-q)+2,'#fff']]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(o.x+R(-30,30),-200);for(let i=1;i<=10;i++)ctx.lineTo(o.x+(i<10?R(-45,45):0),-200+i*(MAT+200)/10);ctx.stroke()}ctx.restore()}
+  else if(o.type==='sink'){const x=o.x,top=MAT-120,al=o.life?clamp((o.life-o.t)/.4,0,1):1;ctx.globalAlpha=al;
+    rr(x-90,top,180,120,6);fillStroke('#cbd5e1',5);ctx.fillStyle='#94a3b8';ctx.fillRect(x-80,top+30,160,6);rr(x-30,top+50,60,40,6);fillStroke('#e2e8f0',4);
+    rr(x-96,top-14,192,18,6);fillStroke('#e5e7eb',5);
+    ctx.strokeStyle=OUT;ctx.lineWidth=12;ctx.lineCap='round';ln(x+60,top-12,x+60,top-62);ln(x+60,top-62,x+28,top-62);ctx.strokeStyle='#d1d5db';ctx.lineWidth=7;ln(x+60,top-12,x+60,top-62);ln(x+60,top-62,x+28,top-62);
+    if(o.water){ctx.strokeStyle='rgba(125,211,252,.8)';ctx.lineWidth=6;ln(x+28,top-58,x+28+Math.sin(gt*40)*2,top-14)}
+    if(!o.gone){ctx.save();ctx.translate(x+5,top-14);ctx.rotate(o.tilt||0);
+      for(let i=0;i<o.n;i++){const wob=Math.sin(gt*7+i*.6)*(o.wob||0)*i*.5;ctx.beginPath();ctx.ellipse(wob,-6-i*10,38,9,0,0,TAU);fillStroke(i%5===4?'#bfdbfe':'#f8fafc',3)}
+      ctx.restore()}
+    ctx.globalAlpha=1}
   else if(o.type==='crack'){const a=o.life?clamp((o.life-o.t)/.6,0,1):1;ctx.globalAlpha=a;ctx.strokeStyle='#1f1a2e';ctx.lineWidth=5;
     for(let i=0;i<7;i++){const an=i*TAU/7+.3;ctx.beginPath();ctx.moveTo(o.x,MAT);let x=o.x,y=MAT;for(let k=0;k<4;k++){x+=Math.cos(an)*28+((i*7+k*3)%5-2)*6;y+=Math.sin(an)*7;ctx.lineTo(x,y)}ctx.stroke()}}
 
